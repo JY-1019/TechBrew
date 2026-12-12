@@ -1,14 +1,14 @@
 # TechBrew
 
-[한국어](README.md) · **English**
+**English** · [English + 한국어](README.md)
 
 TechBrew is an open-source skill that brings the past 24 hours of tech news from GitHub, X and GeekNews into ChatGPT or Claude. Each briefing covers up to three stories per category, twelve in total. Every item has a source link, one sentence in Korean and one in English.
 
-> **인기 스킬 / Trending Skills** · Sample item
+> **Trending Skills / 인기 스킬** · Sample item
 >
 > 1. [unslop-anything](https://github.com/erkamyaman/unslop-anything) · [GeekNews discussion](https://news.hada.io/topic?id=38837)
->    - 웹과 모바일 화면에서 반복되는 디자인 패턴과 사용성 문제를 찾아 코드로 고쳐 주는 에이전트 스킬입니다.
 >    - This agent skill spots repetitive design patterns and usability issues in web and mobile interfaces and fixes them in code.
+>    - 웹과 모바일 화면에서 반복되는 디자인 패턴과 사용성 문제를 찾아 코드로 고쳐 주는 에이전트 스킬입니다.
 
 [Read a full sample briefing](examples/2026-12-12.md)
 
@@ -30,7 +30,7 @@ Choose one of the options below using an account with web search. No separate se
 2. Create a recurring task under [Scheduled](https://claude.ai/scheduled-task) in Claude Cowork. If you installed the skill, use the prompt below. Otherwise, paste the full instructions.
 
    ```text
-   Use the TechBrew skill to research today's top three trends in each of the four categories. Reply in Korean and English with links to original sources.
+   Use TechBrew to pick up to three of today’s most popular verified stories per category. Summarize each in English and Korean with a link to the original source.
    ```
 
 3. Save a daily schedule, for example at 8 AM in `Asia/Seoul`. Check the next run time. Each briefing appears in its own Cowork session.
