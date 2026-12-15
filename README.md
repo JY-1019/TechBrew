@@ -8,13 +8,44 @@ TechBrew는 GitHub, X, GeekNews에서 지난 24시간 동안 주목받은 기술
 
 [English guide](README.en.md) · [Full sample / 전체 브리핑 예시](examples/2026-12-12.md)
 
-> **Trending Skills / 인기 스킬**
+> **AI Products / AI 제품** · Illustrative example / 형식 예시
 >
-> [unslop-anything](https://github.com/erkamyaman/unslop-anything) · [GeekNews discussion / 토론](https://news.hada.io/topic?id=38837)
+> 🏆 **[Hyperframes](https://github.com/heygen-com/hyperframes)** · GitHub Trending
 >
-> This agent skill spots repetitive design patterns and usability issues in web and mobile interfaces and fixes them in code.
+> HeyGen’s editor turns HTML into MP4, so developers can edit video scenes in code.
 >
-> 웹과 모바일 화면에서 반복되는 디자인 패턴과 사용성 문제를 찾아 코드로 고쳐 주는 에이전트 스킬입니다.
+> HeyGen의 편집기는 HTML을 MP4로 변환해 개발자가 코드로 영상 장면을 편집할 수 있습니다.
+
+## Quick start / 빠른 시작
+
+With [Node.js 22.20.0 or later](https://github.com/vercel-labs/skills/blob/main/package.json), install via the [Skills CLI](https://www.skills.sh/docs/cli). Choose your client below.
+
+Node.js 22.20.0 이상에서 사용하는 앱에 맞는 명령 하나를 실행하세요.
+
+```sh
+# Codex
+npx skills add JY-1019/TechBrew --skill techbrew -g -a codex
+
+# Claude Code
+npx skills add JY-1019/TechBrew --skill techbrew -g -a claude-code
+```
+
+| Client | Full briefing | One per category | Data for another skill |
+| --- | --- | --- | --- |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `$techbrew` | `$techbrew quick` | `$techbrew JSON` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `/techbrew` | `/techbrew quick` | `/techbrew JSON` |
+
+In Codex you can also ask `$skill-installer install https://github.com/JY-1019/TechBrew/tree/main/skills/techbrew`. Use one install method per client. Web search is required for live results.
+
+Codex에서는 위 명령 대신 `$skill-installer`에 [스킬 폴더](https://github.com/JY-1019/TechBrew/tree/main/skills/techbrew) 주소를 전달해도 됩니다. 실시간 조회에는 웹 검색이 필요합니다. `$techbrew 한눈에`는 분야별로 한 건씩만 보여 줍니다.
+
+To reuse the results with an installed spreadsheet skill, try the prompt below. JSON includes the cutoff, source coverage, bilingual notes and ranked items with original links. When `items` is empty, use `coverage`, `note_ko` and `note_en` to distinguish a day with no qualifying stories from a run that could not verify its sources.
+
+```text
+Run $techbrew quick JSON. Use the spreadsheet skill to turn items into one row per story. Keep both languages, links, cutoff and coverage notes.
+```
+
+다른 스킬과 함께 쓸 때는 “`$techbrew 한눈에 JSON`을 실행하고 스프레드시트 스킬로 기사별 한 행씩 정리해 줘. 한영 요약, 링크, 기준 시각과 출처별 확인 상태를 포함해 줘.”라고 요청하세요. `items`가 비어 있다면 `coverage`, `note_ko`, `note_en`에서 선정 기준을 충족한 소식이 없었는지, 출처 확인에 실패했는지 구분할 수 있습니다.
 
 ## Get a daily briefing / 매일 브리핑 받기
 
@@ -53,7 +84,7 @@ Save a daily schedule, for example at 8 AM in `Asia/Seoul`, and check the next r
 
 [Claude scheduling guide / 예약 작업 안내](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)
 
-## Install and run on demand / 스킬 설치와 즉시 실행
+## Build a ZIP for ChatGPT or Claude / ChatGPT·Claude용 ZIP 만들기
 
 Build the skill with Python 3.8 or later. It uses only the standard library.
 
@@ -101,6 +132,10 @@ By default, TechBrew looks back 24 hours from each run and displays the cutoff i
 TechBrew compares engagement within each source and favors stories that independently draw attention across sources. Each event appears once. If a source is unavailable, the briefing flags the gap. If fewer than three stories qualify, it lists only verified items. If nothing can be verified live, it reports that limitation alone.
 
 출처별로 반응을 비교하고 여러 곳에서 독립적으로 주목받은 소식을 우선합니다. 같은 사건은 한 번만 싣습니다. 확인하지 못한 출처는 표시하고, 검증된 소식이 부족하면 3개보다 적게 싣습니다. 실시간 확인이 전혀 불가능하면 그 사실만 알립니다.
+
+The headline-first format draws on Anthropic’s [Morning Note](https://github.com/anthropics/financial-services/blob/main/plugins/vertical-plugins/equity-research/skills/morning-note/SKILL.md). The coverage notes draw on [Market Briefing](https://github.com/itsdanli/market-briefing/blob/main/SKILL.md).
+
+주요 소식을 먼저 보여 주는 구성은 Morning Note를, 누락된 출처를 표시하는 방식은 Market Briefing을 참고했습니다.
 
 ## Contributing / 기여하기
 

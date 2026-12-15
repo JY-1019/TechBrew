@@ -1,4 +1,4 @@
 interface:
   display_name: "TechBrew"
   short_description: "Daily Korean and English tech trends with sources"
-  default_prompt: "Use $techbrew to brief me on today’s top three trends per category in Korean and English with links."
+  default_prompt: "Use $techbrew for today’s bilingual tech briefing with source links."

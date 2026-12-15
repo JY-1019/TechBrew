@@ -4,13 +4,40 @@
 
 TechBrew is an open-source skill that brings the past 24 hours of tech news from GitHub, X and GeekNews into ChatGPT or Claude. Each briefing covers up to three stories per category, twelve in total. Every item has a source link, one sentence in Korean and one in English.
 
-> **Trending Skills / 인기 스킬** · Sample item
+> **AI Products / AI 제품** · Illustrative example
 >
-> 1. [unslop-anything](https://github.com/erkamyaman/unslop-anything) · [GeekNews discussion](https://news.hada.io/topic?id=38837)
->    - This agent skill spots repetitive design patterns and usability issues in web and mobile interfaces and fixes them in code.
->    - 웹과 모바일 화면에서 반복되는 디자인 패턴과 사용성 문제를 찾아 코드로 고쳐 주는 에이전트 스킬입니다.
+> 🏆 **[Hyperframes](https://github.com/heygen-com/hyperframes)** · GitHub Trending
+>
+> HeyGen’s editor turns HTML into MP4, so developers can edit video scenes in code.
+>
+> HeyGen의 편집기는 HTML을 MP4로 변환해 개발자가 코드로 영상 장면을 편집할 수 있습니다.
 
 [Read a full sample briefing](examples/2026-12-12.md)
+
+## Quick start
+
+With [Node.js 22.20.0 or later](https://github.com/vercel-labs/skills/blob/main/package.json), install via the [Skills CLI](https://www.skills.sh/docs/cli). Choose your client below.
+
+```sh
+# Codex
+npx skills add JY-1019/TechBrew --skill techbrew -g -a codex
+
+# Claude Code
+npx skills add JY-1019/TechBrew --skill techbrew -g -a claude-code
+```
+
+| Client | Full briefing | One per category | Data for another skill |
+| --- | --- | --- | --- |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `$techbrew` | `$techbrew quick` | `$techbrew JSON` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `/techbrew` | `/techbrew quick` | `/techbrew JSON` |
+
+In Codex you can also ask `$skill-installer install https://github.com/JY-1019/TechBrew/tree/main/skills/techbrew`. Use one install method per client. Web search is required for live results.
+
+To reuse the results with an installed spreadsheet skill, try the prompt below. JSON includes the cutoff, source coverage, bilingual notes and ranked items with original links. When `items` is empty, use `coverage`, `note_ko` and `note_en` to distinguish a day with no qualifying stories from a run that could not verify its sources.
+
+```text
+Run $techbrew quick JSON. Use the spreadsheet skill to turn items into one row per story. Keep both languages, links, cutoff and coverage notes.
+```
 
 ## Get a daily briefing
 
@@ -37,7 +64,7 @@ Choose one of the options below using an account with web search. No separate se
 
 [Claude scheduling guide](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)
 
-## Install and run on demand
+## Build a ZIP for ChatGPT or Claude
 
 Install the skill to reuse the instructions across chats. Build the ZIP from the repository root with Python 3.8 or later. It uses only the standard library.
 
@@ -73,6 +100,8 @@ By default the briefing looks back 24 hours from each run and displays the cutof
 - [GeekNews](https://news.hada.io/) provides front-page placement, points and comments. Its [official feed](https://news.hada.io/rss/news) supplies timestamps and discussion links.
 
 TechBrew compares engagement within each source and favors independent attention across sources. Each event appears in only one category. The briefing flags coverage gaps and returns fewer than three items when evidence is thin. If live verification fails entirely, it reports that limitation alone.
+
+The headline-first format draws on Anthropic’s [Morning Note](https://github.com/anthropics/financial-services/blob/main/plugins/vertical-plugins/equity-research/skills/morning-note/SKILL.md). The coverage notes draw on [Market Briefing](https://github.com/itsdanli/market-briefing/blob/main/SKILL.md).
 
 ## Contributing
 
