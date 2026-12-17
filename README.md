@@ -15,6 +15,10 @@ TechBrew는 GitHub Trending의 일간 순위를 먼저 확인하고 X와 GeekNew
 > HyperFrames lets developers create videos using familiar web tools. It renders scenes built with HTML, CSS and JavaScript as MP4 files. A team could reuse a product demo by replacing the screenshots and captions for each release.
 >
 > HyperFrames는 개발자가 익숙한 웹 기술로 영상을 만들 수 있는 편집기입니다. HTML, CSS, JavaScript로 구성한 장면을 MP4 파일로 변환합니다. 제품 데모를 한 번 만들어 두면 새 버전을 출시할 때 화면과 자막만 바꿔 재사용할 수 있습니다.
+>
+> **Why now / 지금 주목할 이유** · A change merged on December 17 could shorten waits when recording edits in large projects. / 12월 17일 병합된 변경으로 대규모 프로젝트의 편집 기록 대기 시간이 줄어들 수 있습니다.
+>
+> **Mentions / 언급된 곳** · [GitHub · miguel-heygen · PR #10344 · 2026-12-17](https://github.com/heygen-com/hyperframes/pull/10344) — The author explains how the editor skips unchanged files when it can track changes. / 작성자는 파일 변경을 감지할 수 있을 때 수정한 파일만 확인하는 방식을 설명했습니다.
 
 ## Quick start / 빠른 시작
 
@@ -42,10 +46,14 @@ Codex에서는 위 명령 대신 `$skill-installer`에 [스킬 폴더](https://g
 To reuse the results with an installed spreadsheet skill, try the prompt below. JSON includes the cutoff, source coverage, bilingual notes and ranked items with original links. When `items` is empty, use `coverage`, `note_ko` and `note_en` to distinguish a day with no qualifying stories from a run that could not verify its sources.
 
 ```text
-Run $techbrew quick JSON. Use the spreadsheet skill to turn items into one row per story. Keep both languages, links, cutoff and coverage notes.
+Run $techbrew quick JSON. Use the spreadsheet skill to turn items into one row per story. Keep both languages, why each story matters now, dated mentions, links, cutoff and coverage notes.
 ```
 
-다른 스킬과 함께 쓸 때는 “`$techbrew 한눈에 JSON`을 실행하고 스프레드시트 스킬로 기사별 한 행씩 정리해 줘. 한영 요약, 링크, 기준 시각과 출처별 확인 상태를 포함해 줘.”라고 요청하세요. `items`가 비어 있다면 `coverage`, `note_ko`, `note_en`에서 선정 기준을 충족한 소식이 없었는지, 출처 확인에 실패했는지 구분할 수 있습니다.
+다른 스킬과 함께 쓸 때는 “`$techbrew 한눈에 JSON`을 실행하고 스프레드시트 스킬로 기사별 한 행씩 정리해 줘. 한영 요약, 지금 주목할 이유, 언급된 글과 날짜, 링크, 기준 시각과 출처별 확인 상태를 포함해 줘.”라고 요청하세요. `items`가 비어 있다면 `coverage`, `note_ko`, `note_en`에서 선정 기준을 충족한 소식이 없었는지, 출처 확인에 실패했는지 구분할 수 있습니다.
+
+Both modes add **Why now** and **Mentions** after each explanation. Each item links to up to two dated posts, release notes or discussions (one in quick mode) and summarizes what each source says. If the reason for a spike is unknown, the briefing says so. JSON keeps the original fields and adds `why_now_ko`, `why_now_en` and `mentions` to each item. The array is empty when no mention can be verified.
+
+전체와 한눈에 모드 모두 본문 아래에 **지금 주목할 이유**와 **언급된 곳**을 덧붙입니다. 최근 글이나 릴리스, 토론의 링크와 날짜, 발언 요지를 전체에서는 최대 2건, 한눈에에서는 최대 1건 제공합니다. 관심이 늘어난 이유가 불확실하면 그 점을 밝힙니다. JSON에는 항목마다 `why_now_ko`, `why_now_en`, `mentions`가 추가되며, 확인된 언급이 없으면 `mentions`는 빈 배열입니다.
 
 ## Get a daily briefing / 매일 브리핑 받기
 
@@ -71,11 +79,11 @@ Create a recurring task in [Claude Cowork → Scheduled](https://claude.ai/sched
 Claude Cowork의 [Scheduled](https://claude.ai/scheduled-task)에서 반복 작업을 만드세요. 스킬을 설치했다면 아래 두 프롬프트 중 하나를 사용하세요. 설치하지 않았다면 [SKILL.md](skills/techbrew/SKILL.md)의 `# TechBrew`부터 끝까지 복사해 넣으세요.
 
 ```text
-Use TechBrew for the full briefing. Prioritize GitHub Trending ranks. Explain each story in three sentences per language with an example and a source link.
+Use TechBrew for the full briefing. Prioritize GitHub Trending ranks. Explain each story in three sentences per language with an example and a source link. Add why it matters now and what dated sources say.
 ```
 
 ```text
-TechBrew 전체 브리핑에서 GitHub Trending 일간 순위를 우선해 줘. 각 소식에 원문 링크를 달고 한국어와 영어로 각각 세 문장씩 활용 예시와 함께 설명해 줘.
+TechBrew 전체 브리핑에서 GitHub Trending 일간 순위를 우선해 줘. 각 소식에 원문 링크를 달고 한국어와 영어로 각각 세 문장씩 활용 예시와 함께 설명해 줘. 지금 주목할 이유와 최근에 언급된 글의 날짜, 링크, 요점도 덧붙여 줘.
 ```
 
 Save a daily schedule, for example at 8 AM in `Asia/Seoul`, and check the next run. Each briefing appears in its own Cowork session.

@@ -11,6 +11,10 @@ TechBrew is an open-source skill that starts with the [GitHub Trending daily cha
 > HyperFrames lets developers create videos using familiar web tools. It renders scenes built with HTML, CSS and JavaScript as MP4 files. A team could reuse a product demo by replacing the screenshots and captions for each release.
 >
 > HyperFrames는 개발자가 익숙한 웹 기술로 영상을 만들 수 있는 편집기입니다. HTML, CSS, JavaScript로 구성한 장면을 MP4 파일로 변환합니다. 제품 데모를 한 번 만들어 두면 새 버전을 출시할 때 화면과 자막만 바꿔 재사용할 수 있습니다.
+>
+> **Why now / 지금 주목할 이유** · A change merged on December 17 could shorten waits when recording edits in large projects. / 12월 17일 병합된 변경으로 대규모 프로젝트의 편집 기록 대기 시간이 줄어들 수 있습니다.
+>
+> **Mentions / 언급된 곳** · [GitHub · miguel-heygen · PR #10344 · 2026-12-17](https://github.com/heygen-com/hyperframes/pull/10344) — The author explains how the editor skips unchanged files when it can track changes. / 작성자는 파일 변경을 감지할 수 있을 때 수정한 파일만 확인하는 방식을 설명했습니다.
 
 [Read a sample briefing](examples/2026-12-17.md)
 
@@ -36,8 +40,10 @@ In Codex you can also ask `$skill-installer install https://github.com/JY-1019/T
 To reuse the results with an installed spreadsheet skill, try the prompt below. JSON includes the cutoff, source coverage, bilingual notes and ranked items with original links. When `items` is empty, use `coverage`, `note_ko` and `note_en` to distinguish a day with no qualifying stories from a run that could not verify its sources.
 
 ```text
-Run $techbrew quick JSON. Use the spreadsheet skill to turn items into one row per story. Keep both languages, links, cutoff and coverage notes.
+Run $techbrew quick JSON. Use the spreadsheet skill to turn items into one row per story. Keep both languages, why each story matters now, dated mentions, links, cutoff and coverage notes.
 ```
+
+Both modes add **Why now** and **Mentions** after each explanation. Each item links to up to two dated posts, release notes or discussions (one in quick mode) and summarizes what each source says. If the reason for a spike is unknown, the briefing says so. JSON keeps the original fields and adds `why_now_ko`, `why_now_en` and `mentions` to each item. The array is empty when no mention can be verified.
 
 ## Get a daily briefing
 
@@ -57,7 +63,7 @@ Choose one of the options below using an account with web search. No separate se
 2. Create a recurring task under [Scheduled](https://claude.ai/scheduled-task) in Claude Cowork. If you installed the skill, use the prompt below. Otherwise, paste the full instructions.
 
    ```text
-   Use TechBrew for the full briefing. Prioritize GitHub Trending ranks. Explain each story in three sentences per language with an example and a source link.
+   Use TechBrew for the full briefing. Prioritize GitHub Trending ranks. Explain each story in three sentences per language with an example and a source link. Add why it matters now and what dated sources say.
    ```
 
 3. Save a daily schedule, for example at 8 AM in `Asia/Seoul`. Check the next run time. Each briefing appears in its own Cowork session.

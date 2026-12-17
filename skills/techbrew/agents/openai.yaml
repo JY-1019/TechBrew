@@ -1,4 +1,4 @@
 interface:
   display_name: "TechBrew"
   short_description: "Daily bilingual tech explainers led by GitHub Trending"
-  default_prompt: "Use $techbrew for today’s bilingual briefing with GitHub Trending ranks, practical examples and source links."
+  default_prompt: "Use $techbrew for today’s bilingual briefing with GitHub Trending ranks, practical examples, why each story matters now and links to dated mentions."
