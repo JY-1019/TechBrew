@@ -2,9 +2,9 @@
 
 **A daily tech briefing in English and Korean for ChatGPT and Claude.**
 
-TechBrew is an open-source skill that starts with the [GitHub Trending daily chart](https://github.com/trending?since=daily) and checks X and GeekNews for context. It opens with the top three stories, then covers AI models, AI products, agent skills and open source in that order. Each story includes the original link and three sentences per language explaining what it does, how it works and when you might use it.
+TechBrew is an open-source skill that combines [GitHub Trending](https://github.com/trending?since=daily) with developer discussions on Hacker News, Reddit, GeekNews and X to select each day’s stories. It opens with the top three stories, then covers AI models, AI products, agent skills and open source in that order. Each story includes the original link and three sentences per language explaining what it does, how it works and when you might use it.
 
-TechBrew는 GitHub Trending의 일간 순위를 먼저 확인하고 X와 GeekNews에서 배경을 살핍니다. 오늘의 핵심 이슈 3건을 먼저 보여 주고 AI 모델, AI 제품, 인기 스킬, 오픈 소스 순으로 소개합니다. 각 소식에 원문 링크를 달고 무엇을 하는지, 어떻게 작동하는지, 언제 유용한지를 한국어와 영어로 각각 세 문장씩 설명합니다.
+TechBrew는 GitHub Trending 일간 순위와 Hacker News, Reddit, GeekNews, X의 개발자 토론을 종합해 매일 소식을 고릅니다. 오늘의 핵심 이슈 3건을 먼저 보여 주고 AI 모델, AI 제품, 인기 스킬, 오픈 소스 순으로 소개합니다. 각 소식에 원문 링크를 달고 무엇을 하는지, 어떻게 작동하는지, 언제 유용한지를 한국어와 영어로 각각 세 문장씩 설명합니다.
 
 [English guide](README.en.md) · [Sample briefing / 브리핑 예시](examples/2026-12-17.md)
 
@@ -79,11 +79,11 @@ Create a recurring task in [Claude Cowork → Scheduled](https://claude.ai/sched
 Claude Cowork의 [Scheduled](https://claude.ai/scheduled-task)에서 반복 작업을 만드세요. 스킬을 설치했다면 아래 두 프롬프트 중 하나를 사용하세요. 설치하지 않았다면 [SKILL.md](skills/techbrew/SKILL.md)의 `# TechBrew`부터 끝까지 복사해 넣으세요.
 
 ```text
-Use TechBrew for the full briefing. Lead with the top three stories by GitHub Trending priority, then cover AI models, AI products, skills and open source in that order. Explain each story in three sentences per language with an example and a source link. Add why it matters now and what dated sources say.
+Use TechBrew for the full briefing. Weigh GitHub Trending alongside developer discussions, giving GitHub extra weight for skills. Lead with the top three stories, then cover AI models, AI products, skills and open source in that order. Explain each story in three sentences per language with an example and a source link. Add why it matters now and what dated sources say.
 ```
 
 ```text
-TechBrew 전체 브리핑에서 GitHub 일간 순위를 우선해 이슈 TOP 3를 먼저 보여 줘. 본문은 AI 모델, AI 제품, 인기 스킬, 오픈 소스 순서로 정리해 줘. 각 소식에 원문 링크를 달고 한국어와 영어로 각각 세 문장씩 활용 예시와 함께 설명해 줘. 지금 주목할 이유와 최근에 언급된 글의 날짜, 링크, 요점도 덧붙여 줘.
+TechBrew 전체 브리핑에서 GitHub 일간 순위와 개발 커뮤니티 토론을 종합해 이슈 TOP 3를 먼저 보여 줘. 스킬은 GitHub 순위에 특히 비중을 둬. 본문은 AI 모델, AI 제품, 인기 스킬, 오픈 소스 순서로 정리해 줘. 각 소식에 원문 링크를 달고 한국어와 영어로 각각 세 문장씩 활용 예시와 함께 설명해 줘. 지금 주목할 이유와 최근에 언급된 글의 날짜, 링크, 요점도 덧붙여 줘.
 ```
 
 Save a daily schedule, for example at 8 AM in `Asia/Seoul`, and check the next run. Each briefing appears in its own Cowork session.
@@ -136,18 +136,20 @@ By default, TechBrew looks back 24 hours from each run and displays the cutoff i
 | [GitHub Trending](https://github.com/trending?since=daily) | Daily rank and stars gained today | 당일 순위와 하루 동안 늘어난 별 수 |
 | [X](https://x.com/) | Reactions to original posts and independent discussions | 원 게시물의 반응과 독립적인 후속 논의 |
 | [GeekNews](https://news.hada.io/) | Front-page rank, points and comments. The [feed](https://news.hada.io/rss/news) provides timestamps and discussion links. | 순위, 포인트, 댓글. [공식 피드](https://news.hada.io/rss/news)에서 게시 시각과 토론 링크를 확인합니다. |
+| [Hacker News](https://news.ycombinator.com/) | Front page, [Show HN](https://news.ycombinator.com/show) and technical comments | 첫 화면과 Show HN의 프로젝트, 기술 토론 |
+| [Reddit](https://www.reddit.com/) | Field reports and comparisons in communities such as [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/) and [r/programming](https://www.reddit.com/r/programming/) | 개발자들이 직접 사용해 본 결과와 비교, 재현 가능한 한계 |
 
-The **Top 3 Stories** list gives a linked headline in both languages for each pick. GitHub daily rank comes first. Verified stories from other sources fill any remaining places. If fewer than three stories qualify, the briefing explains the gap. A label such as `GitHub #3` means third on the unfiltered daily chart, even if the project is first in its category. Daily star gains and social engagement never override that order.
+TechBrew weighs GitHub daily rank and star gains alongside independent field reports, technical debate and the impact of recent changes. It applies the same judgment within each category and across the **Top 3 Stories**. Cross-posts of one announcement count once. When a discussion tips the balance, **Why now** explains the finding and **Mentions** links to the original.
 
-**Trending Skills** keeps the highest-ranked eligible skill repositories even if they appeared yesterday. If the first two are at GitHub #6 and #14, they keep those positions and a verified unranked skill can fill the third slot. A pack counts once. Its rank belongs to the pack, never to each skill inside it.
+GitHub rank carries extra weight for **Trending Skills** and breaks close calls. For example, a skill outside the chart can lead if developers independently reproduce a fix in production. A viral launch post alone carries little weight. A pack counts once, and its rank belongs to the pack. `GitHub #3` always means third on the unfiltered daily chart, regardless of its place in the briefing.
 
-The full briefing aims for three stories per category, up to twelve in total. The opening headlines summarize those same stories. Within each category, ranked projects take the first slots. Other verified stories can fill the remaining places. Each event appears once. If the chart is stale or unavailable, TechBrew flags the gap and uses other verified signals without inventing ranks. If nothing qualifies, it explains why.
+The full briefing aims for three stories per category, up to twelve in total. The opening headlines summarize those same stories. TechBrew flags gaps in coverage, uses the evidence it can verify and explains any shortfall in the top three. JSON includes `hackernews` and `reddit` alongside `github`, `x` and `geeknews` in `coverage`.
 
-맨 위의 **오늘의 핵심 이슈 TOP 3**에는 변화나 영향을 한영 제목과 원문 링크로 보여 줍니다. GitHub 일간 순위를 우선하고, 빈자리는 다른 출처에서 검증한 소식으로 채웁니다. 세 건에 못 미치면 이유를 표시합니다. 분야에서 첫 번째로 소개해도 전체 언어 일간 순위가 3위라면 `GitHub #3`으로 표시합니다. 하루에 늘어난 별 수나 커뮤니티 반응으로 이 순서를 바꾸지 않습니다.
+TechBrew는 GitHub 일간 순위와 별 증가량, 개발자들의 독립적인 사용 후기, 기술 토론의 깊이, 최근 변경의 실제 영향을 종합해 분야별 순위와 **오늘의 핵심 이슈 TOP 3**를 정합니다. 같은 발표를 여러 곳에 옮긴 글은 한 건으로 봅니다. 커뮤니티 논의가 선정에 결정적이었다면 **지금 주목할 이유**에서 구체적인 근거를 설명하고 **언급된 곳**에 원문을 연결합니다.
 
-**인기 스킬**은 어제 소개했어도 오늘 GitHub 일간 순위에 오른 스킬 저장소를 순위대로 먼저 싣습니다. 예를 들어 전체 6위와 14위가 스킬 저장소라면 그 순위를 그대로 표시하고, 남은 한 자리만 순위가 확인되지 않은 다른 스킬로 채울 수 있습니다. 스킬 모음은 한 건으로 집계하며 개별 스킬에 모음의 순위를 붙이지 않습니다.
+**인기 스킬**은 GitHub 순위에 특히 비중을 두고, 다른 근거가 비슷하면 순위가 높은 스킬을 앞에 둡니다. 여러 개발자가 실제 운영 환경에서 같은 문제를 해결했다고 독립적으로 확인하면 차트 밖의 스킬도 첫 번째로 소개할 수 있습니다. 홍보 글 하나의 조회 수에는 큰 비중을 두지 않습니다. 스킬 모음은 한 건으로 집계하고 순위도 모음에만 표시합니다. `GitHub #3`은 브리핑에 실린 순서와 관계없이 전체 언어 일간 차트 3위를 뜻합니다.
 
-전체 브리핑은 분야별 3건씩 최대 12건입니다. 상단의 세 건은 본문에서 뽑아 별도로 집계하지 않습니다. 각 분야에서 순위에 오른 프로젝트를 먼저 선정하고 남은 자리에 검증된 다른 소식을 넣습니다. 같은 사건은 한 번만 다룹니다. 순위가 오래됐거나 확인할 수 없으면 그 사실을 알리고 다른 근거로 선정합니다. 기준을 충족하는 소식이 없으면 이유를 설명합니다.
+전체 브리핑은 분야별 3건씩 최대 12건입니다. 상단의 세 건은 본문에서 뽑아 별도로 집계하지 않습니다. 출처 확인에 제약이 있으면 이를 밝히고 검증한 근거로 판단합니다. 핵심 이슈가 세 건에 못 미치면 이유를 설명합니다. JSON의 `coverage`에는 기존 `github`, `x`, `geeknews`와 함께 `hackernews`, `reddit`의 확인 상태도 담습니다.
 
 The headline-first format draws on Anthropic’s [Morning Note](https://github.com/anthropics/financial-services/blob/main/plugins/vertical-plugins/equity-research/skills/morning-note/SKILL.md). The coverage notes draw on [Market Briefing](https://github.com/itsdanli/market-briefing/blob/main/SKILL.md).
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "TechBrew"
   short_description: "Top 3 tech stories and daily bilingual explainers"
-  default_prompt: "Use $techbrew for today’s bilingual top three and sourced coverage of AI models, AI products, skills and open source in that order. Prioritize skills by GitHub Trending daily rank."
+  default_prompt: "Use $techbrew for today’s bilingual top three, then AI models, AI products, skills and open source. Weigh GitHub Trending alongside developer discussions and link the evidence."

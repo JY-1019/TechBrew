@@ -2,7 +2,7 @@
 
 **English** · [English + 한국어](README.md)
 
-TechBrew is an open-source skill that starts with the [GitHub Trending daily chart](https://github.com/trending?since=daily) and checks X and GeekNews for context. It opens with the top three stories, then covers AI models, AI products, agent skills and open source in that order. Each story includes the original link and three sentences per language explaining what it does, how it works and when you might use it.
+TechBrew is an open-source skill that combines [GitHub Trending](https://github.com/trending?since=daily) with developer discussions on Hacker News, Reddit, GeekNews and X to select each day’s stories. It opens with the top three stories, then covers AI models, AI products, agent skills and open source in that order. Each story includes the original link and three sentences per language explaining what it does, how it works and when you might use it.
 
 > **AI Products / AI 제품** · Illustrative example
 >
@@ -63,7 +63,7 @@ Choose one of the options below using an account with web search. No separate se
 2. Create a recurring task under [Scheduled](https://claude.ai/scheduled-task) in Claude Cowork. If you installed the skill, use the prompt below. Otherwise, paste the full instructions.
 
    ```text
-   Use TechBrew for the full briefing. Lead with the top three stories by GitHub Trending priority, then cover AI models, AI products, skills and open source in that order. Explain each story in three sentences per language with an example and a source link. Add why it matters now and what dated sources say.
+   Use TechBrew for the full briefing. Weigh GitHub Trending alongside developer discussions, giving GitHub extra weight for skills. Lead with the top three stories, then cover AI models, AI products, skills and open source in that order. Explain each story in three sentences per language with an example and a source link. Add why it matters now and what dated sources say.
    ```
 
 3. Save a daily schedule, for example at 8 AM in `Asia/Seoul`. Check the next run time. Each briefing appears in its own Cowork session.
@@ -104,12 +104,14 @@ By default the briefing looks back 24 hours from each run and displays the cutof
 - [GitHub Trending](https://github.com/trending?since=daily) provides daily placement and stars gained today.
 - [X](https://x.com/) provides reactions to original posts and independent follow-up discussions.
 - [GeekNews](https://news.hada.io/) provides front-page placement, points and comments. Its [official feed](https://news.hada.io/rss/news) supplies timestamps and discussion links.
+- [Hacker News](https://news.ycombinator.com/) highlights projects on the front page and [Show HN](https://news.ycombinator.com/show), with technical comments in the threads.
+- [Reddit](https://www.reddit.com/) communities such as [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/) and [r/programming](https://www.reddit.com/r/programming/) offer field reports, comparisons and reproducible limitations.
 
-The **Top 3 Stories** list gives a linked headline in both languages for each pick. GitHub daily rank comes first. Verified stories from other sources fill any remaining places. If fewer than three stories qualify, the briefing explains the gap. A label such as `GitHub #3` means third on the unfiltered daily chart, even if the project is first in its category. Daily star gains and social engagement never override that order.
+TechBrew weighs GitHub daily rank and star gains alongside independent field reports, technical debate and the impact of recent changes. It applies the same judgment within each category and across the **Top 3 Stories**. Cross-posts of one announcement count once. When a discussion tips the balance, **Why now** explains the finding and **Mentions** links to the original.
 
-**Trending Skills** keeps the highest-ranked eligible skill repositories even if they appeared yesterday. If the first two are at GitHub #6 and #14, they keep those positions and a verified unranked skill can fill the third slot. A pack counts once. Its rank belongs to the pack, never to each skill inside it.
+GitHub rank carries extra weight for **Trending Skills** and breaks close calls. For example, a skill outside the chart can lead if developers independently reproduce a fix in production. A viral launch post alone carries little weight. A pack counts once, and its rank belongs to the pack. `GitHub #3` always means third on the unfiltered daily chart, regardless of its place in the briefing.
 
-The full briefing aims for three stories per category, up to twelve in total. The opening headlines summarize those same stories. Within each category, ranked projects take the first slots. Other verified stories can fill the remaining places. Each event appears once. If the chart is stale or unavailable, TechBrew flags the gap and uses other verified signals without inventing ranks. If nothing qualifies, it explains why.
+The full briefing aims for three stories per category, up to twelve in total. The opening headlines summarize those same stories. TechBrew flags gaps in coverage, uses the evidence it can verify and explains any shortfall in the top three. JSON includes `hackernews` and `reddit` alongside `github`, `x` and `geeknews` in `coverage`.
 
 The headline-first format draws on Anthropic’s [Morning Note](https://github.com/anthropics/financial-services/blob/main/plugins/vertical-plugins/equity-research/skills/morning-note/SKILL.md). The coverage notes draw on [Market Briefing](https://github.com/itsdanli/market-briefing/blob/main/SKILL.md).
 
