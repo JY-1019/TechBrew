@@ -40,10 +40,22 @@ In Codex you can also ask `$skill-installer install https://github.com/JY-1019/T
 To reuse the results with an installed spreadsheet skill, try the prompt below. JSON keeps `items` in category order. Each item’s `top_rank` is its position in the opening list (1–3), or `null` for other stories. GitHub rank stays in `signal`. When `items` is empty, use `coverage`, `note_ko` and `note_en` to distinguish a day with no qualifying stories from a run that could not verify its sources.
 
 ```text
-Run $techbrew quick JSON. Use the spreadsheet skill to turn items into one row per story. Keep both languages, why each story matters now, dated mentions, links, cutoff and coverage notes.
+Run $techbrew quick JSON. Use the spreadsheet skill to turn items into one row per story and put remarks on a separate sheet. Keep both languages, why each story matters now, dated mentions, links, cutoff and coverage notes.
 ```
 
 Both modes add **Why now** and **Mentions** after each explanation. Each item links to up to two dated posts, release notes or discussions (one in quick mode) and summarizes what each source says. If the reason for a spike is unknown, the briefing says so. JSON keeps the original fields and adds `why_now_ko`, `why_now_en` and `mentions` to each item. The array is empty when no mention can be verified.
+
+### Notable Remarks
+
+After Open Source, TechBrew summarizes up to three remarks from the same 24 hours, or one in quick mode. It links the original statement and either the speaker’s verified project role or a substantive independent response. Each summary distinguishes personal views, proposals and adopted decisions. Remarks stay outside the Top 3 and story count. JSON adds a separate `remarks` array, empty when no remarks qualify.
+
+> **Historical example**
+>
+> **Daniel Stenberg** · [curl project lead](https://curl.se/docs/governance.html) · [Personal blog · 2026-01-26 KST](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/)
+>
+> Stenberg announced that curl would end its bug bounty program on January 31. He said the team hoped removing cash rewards would reduce the time maintainers spent investigating unfounded reports.
+>
+> Stenberg는 curl이 1월 31일에 보안 취약점 신고 포상 제도를 종료한다고 발표했습니다. 그는 금전적 보상을 없애면 메인테이너가 근거 없는 신고를 검토하는 데 쓰는 시간을 줄일 수 있을 것으로 기대했습니다.
 
 ## Get a daily briefing
 
@@ -63,7 +75,7 @@ Choose one of the options below using an account with web search. No separate se
 2. Create a recurring task under [Scheduled](https://claude.ai/scheduled-task) in Claude Cowork. If you installed the skill, use the prompt below. Otherwise, paste the full instructions.
 
    ```text
-   Use TechBrew for the full briefing. Weigh GitHub Trending alongside developer discussions, giving GitHub extra weight for skills. Lead with the top three stories, then cover AI models, AI products, skills and open source in that order. Explain each story in three sentences per language with an example and a source link. Add why it matters now and what dated sources say.
+   Use TechBrew for the full briefing. Weigh GitHub Trending alongside developer discussions, giving GitHub extra weight for skills. Lead with the top three stories, then cover AI models, AI products, skills and open source in that order. Explain each story in three sentences per language with an example and a source link. Add why it matters now and what dated sources say. Close with notable maintainer comments and debated statements, linking the originals.
    ```
 
 3. Save a daily schedule, for example at 8 AM in `Asia/Seoul`. Check the next run time. Each briefing appears in its own Cowork session.

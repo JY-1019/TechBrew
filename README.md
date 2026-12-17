@@ -46,14 +46,28 @@ Codex에서는 위 명령 대신 `$skill-installer`에 [스킬 폴더](https://g
 To reuse the results with an installed spreadsheet skill, try the prompt below. JSON keeps `items` in category order. Each item’s `top_rank` is its position in the opening list (1–3), or `null` for other stories. GitHub rank stays in `signal`. When `items` is empty, use `coverage`, `note_ko` and `note_en` to distinguish a day with no qualifying stories from a run that could not verify its sources.
 
 ```text
-Run $techbrew quick JSON. Use the spreadsheet skill to turn items into one row per story. Keep both languages, why each story matters now, dated mentions, links, cutoff and coverage notes.
+Run $techbrew quick JSON. Use the spreadsheet skill to turn items into one row per story and put remarks on a separate sheet. Keep both languages, why each story matters now, dated mentions, links, cutoff and coverage notes.
 ```
 
-다른 스킬과 함께 쓸 때는 “`$techbrew 한눈에 JSON`을 실행하고 스프레드시트 스킬로 기사별 한 행씩 정리해 줘. 한영 요약, 지금 주목할 이유, 언급된 글과 날짜, 링크, 기준 시각과 출처별 확인 상태를 포함해 줘.”라고 요청하세요. JSON의 `items`는 본문 순서이며, `top_rank`는 핵심 이슈의 순번(1~3)이고 나머지는 `null`입니다. GitHub 순위는 `signal`에 표시합니다. `items`가 비어 있다면 `coverage`, `note_ko`, `note_en`에서 선정 기준을 충족한 소식이 없었는지, 출처 확인에 실패했는지 구분할 수 있습니다.
+다른 스킬과 함께 쓸 때는 “`$techbrew 한눈에 JSON`을 실행하고 스프레드시트 스킬로 기사별 한 행씩 정리하고 발언은 별도 시트에 넣어 줘. 한영 요약, 지금 주목할 이유, 언급된 글과 날짜, 링크, 기준 시각과 출처별 확인 상태를 포함해 줘.”라고 요청하세요. JSON의 `items`는 본문 순서이며, `top_rank`는 핵심 이슈의 순번(1~3)이고 나머지는 `null`입니다. GitHub 순위는 `signal`에 표시합니다. `items`가 비어 있다면 `coverage`, `note_ko`, `note_en`에서 선정 기준을 충족한 소식이 없었는지, 출처 확인에 실패했는지 구분할 수 있습니다.
 
 Both modes add **Why now** and **Mentions** after each explanation. Each item links to up to two dated posts, release notes or discussions (one in quick mode) and summarizes what each source says. If the reason for a spike is unknown, the briefing says so. JSON keeps the original fields and adds `why_now_ko`, `why_now_en` and `mentions` to each item. The array is empty when no mention can be verified.
 
 전체와 한눈에 모드 모두 본문 아래에 **지금 주목할 이유**와 **언급된 곳**을 덧붙입니다. 최근 글이나 릴리스, 토론의 링크와 날짜, 발언 요지를 전체에서는 최대 2건, 한눈에에서는 최대 1건 제공합니다. 관심이 늘어난 이유가 불확실하면 그 점을 밝힙니다. JSON에는 항목마다 `why_now_ko`, `why_now_en`, `mentions`가 추가되며, 확인된 언급이 없으면 `mentions`는 빈 배열입니다.
+
+### Notable Remarks / 주목할 발언
+
+After Open Source, TechBrew summarizes up to three remarks from the same 24 hours, or one in quick mode. It links the original statement and either the speaker’s verified project role or a substantive independent response. Each summary distinguishes personal views, proposals and adopted decisions. Remarks stay outside the Top 3 and story count. JSON adds a separate `remarks` array, empty when no remarks qualify.
+
+오픈 소스 아래 **주목할 발언**에서 같은 24시간 안에 나온 발언을 최대 3건, 한눈에 모드에서는 1건까지 소개합니다. 발언 원문과 함께 프로젝트에서 확인한 발언자의 역할이나 구체적인 반론·토론을 연결합니다. 개인 의견, 제안, 확정된 결정을 구분하고 TOP 3나 소식 수에는 포함하지 않습니다. JSON의 별도 `remarks` 배열은 확인된 발언이 없으면 비어 있습니다.
+
+> **Historical example / 과거 발언 예시**
+>
+> **Daniel Stenberg** · [curl project lead](https://curl.se/docs/governance.html) · [Personal blog · 2026-01-26 KST](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/)
+>
+> Stenberg announced that curl would end its bug bounty program on January 31. He said the team hoped removing cash rewards would reduce the time maintainers spent investigating unfounded reports.
+>
+> Stenberg는 curl이 1월 31일에 보안 취약점 신고 포상 제도를 종료한다고 발표했습니다. 그는 금전적 보상을 없애면 메인테이너가 근거 없는 신고를 검토하는 데 쓰는 시간을 줄일 수 있을 것으로 기대했습니다.
 
 ## Get a daily briefing / 매일 브리핑 받기
 
@@ -79,11 +93,11 @@ Create a recurring task in [Claude Cowork → Scheduled](https://claude.ai/sched
 Claude Cowork의 [Scheduled](https://claude.ai/scheduled-task)에서 반복 작업을 만드세요. 스킬을 설치했다면 아래 두 프롬프트 중 하나를 사용하세요. 설치하지 않았다면 [SKILL.md](skills/techbrew/SKILL.md)의 `# TechBrew`부터 끝까지 복사해 넣으세요.
 
 ```text
-Use TechBrew for the full briefing. Weigh GitHub Trending alongside developer discussions, giving GitHub extra weight for skills. Lead with the top three stories, then cover AI models, AI products, skills and open source in that order. Explain each story in three sentences per language with an example and a source link. Add why it matters now and what dated sources say.
+Use TechBrew for the full briefing. Weigh GitHub Trending alongside developer discussions, giving GitHub extra weight for skills. Lead with the top three stories, then cover AI models, AI products, skills and open source in that order. Explain each story in three sentences per language with an example and a source link. Add why it matters now and what dated sources say. Close with notable maintainer comments and debated statements, linking the originals.
 ```
 
 ```text
-TechBrew 전체 브리핑에서 GitHub 일간 순위와 개발 커뮤니티 토론을 종합해 이슈 TOP 3를 먼저 보여 줘. 스킬은 GitHub 순위에 특히 비중을 둬. 본문은 AI 모델, AI 제품, 인기 스킬, 오픈 소스 순서로 정리해 줘. 각 소식에 원문 링크를 달고 한국어와 영어로 각각 세 문장씩 활용 예시와 함께 설명해 줘. 지금 주목할 이유와 최근에 언급된 글의 날짜, 링크, 요점도 덧붙여 줘.
+TechBrew 전체 브리핑에서 GitHub 일간 순위와 개발 커뮤니티 토론을 종합해 이슈 TOP 3를 먼저 보여 줘. 스킬은 GitHub 순위에 특히 비중을 둬. 본문은 AI 모델, AI 제품, 인기 스킬, 오픈 소스 순서로 정리해 줘. 각 소식에 원문 링크를 달고 한국어와 영어로 각각 세 문장씩 활용 예시와 함께 설명해 줘. 지금 주목할 이유와 최근에 언급된 글의 날짜, 링크, 요점도 덧붙여 줘. 마지막에는 주요 메인테이너의 발언과 논쟁이 된 발언을 원문 링크와 함께 요약해 줘.
 ```
 
 Save a daily schedule, for example at 8 AM in `Asia/Seoul`, and check the next run. Each briefing appears in its own Cowork session.

@@ -1,6 +1,6 @@
 ---
 name: techbrew
-description: "Run TechBrew for today’s bilingual tech briefing, 오늘의 IT 트렌드 or a daily AI and open-source roundup. Choose three top stories using GitHub Trending and developer discussions on Hacker News, Reddit, GeekNews and X. Explain why each matters now with direct links. Supports quick highlights and verified JSON for other skills."
+description: "Run TechBrew for today’s bilingual tech briefing, 오늘의 IT 트렌드 or a daily AI and open-source roundup. Choose three top stories using GitHub Trending and developer discussions on Hacker News, Reddit, GeekNews and X. Explain why they matter and summarize notable maintainer comments and public debates with links. Supports quick highlights and verified JSON for other skills."
 license: MIT
 ---
 
@@ -18,7 +18,7 @@ Discover candidates independently on each of the five sources before making a sh
 - [Hacker News](https://news.ycombinator.com/) — check the front page and [Show HN](https://news.ycombinator.com/show). Read the linked work and the discussion. Cite the specific item or comment that supports the claim.
 - [Reddit](https://www.reddit.com/) — check relevant developer communities such as [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/) and [r/programming](https://www.reddit.com/r/programming/). Look for firsthand results, comparisons and reproducible limitations. Verify the original thread or comment and its date.
 
-Require recent attention on at least one source within the window. A current daily ranking qualifies for a live 24h run. Exclude future posts, stale rankings and unverified claims. For historical cutoffs, use evidence from that period. Distinguish renewed interest from a new release. Confirm product claims against primary sources and attribute vendor benchmarks.
+For each news story, require recent attention on at least one of these five sources within the window. A current daily ranking qualifies for a live 24h run. Exclude future posts, stale rankings and unverified claims. For historical cutoffs, use evidence from that period. Distinguish renewed interest from a new release. Confirm product claims against primary sources and attribute vendor benchmarks.
 
 ## Rank and select
 
@@ -26,7 +26,7 @@ Merge coverage of the same event into its most specific section. Count a launch 
 
 **Trending Skills** — scan the entire available daily chart for repositories that distribute skills, including packs with nested definitions. Also consider skills found through community discussions. Verify a distributed `SKILL.md` or equivalent before selection. A tool’s internal development skills alone do not qualify. Count a pack once under its own name and never transfer its rank to a bundled skill.
 
-Use the same judgment for each section and the opening **Top 3 Stories**.
+Use the same judgment for the four story categories and the opening **Top 3 Stories**.
 
 1. Before choosing, cross-check leading contenders across the available sources. Weigh GitHub daily position and star gains alongside independent developer reports, depth of technical discussion and the practical impact of recent changes. Compare engagement within each platform. Never sum unlike counts or treat repeated promotion as corroboration. Distinguish attention from endorsement.
 2. Give GitHub rank substantial weight, especially for skills. Prefer the higher verified position when the other evidence is comparable. A lower-ranked or unranked story can lead on stronger evidence, such as independent reports reproducing a fix in real deployments. A viral post alone is weak evidence. If a source is unavailable, judge the available evidence, flag the gap and avoid inferring zero interest.
@@ -58,6 +58,19 @@ After the explanation in both full and quick mode, show the evidence behind the 
 
 Check that each event in Why now has a matching direct link in that item’s Mentions, including in JSON. If only a discussion is verified, describe the specific question or concern and state that the cause of the attention is unconfirmed. If only a popularity signal is available for a selection, identify it and say in both languages that no specific trigger or recent mention could be verified. Do not invent a rationale or reuse old posts as current.
 
+## Notable remarks
+
+After Open Source (or the last requested category), before coverage, add **주목할 발언 / Notable Remarks**. Select up to three in full mode, one in quick mode. Respect the requested scope, but look beyond the selected stories. Keep remarks separate from the story count, category limits and Top 3.
+
+Either criterion below qualifies a remark even without coverage on the five news sources. A standalone opinion or proposal belongs here only. To also cover the underlying project in the news, verify a distinct development or sign of attention on one of the five sources beyond the statement itself and its reposts. Never promote a remark to fill an empty news slot.
+
+Look for original public statements within the same time window in project discussions, mailing lists, personal posts and interviews. Open the exact post, comment or transcript and verify the speaker, timestamp and surrounding context. Skip screenshots, secondhand claims and old remarks recirculated today. Choose distinct remarks on either basis.
+
+- A maintainer or technical lead of a widely used project explains a consequential trade-off or change within their remit. Verify and link their role using project governance, a maintainer list or another official project record.
+- A technical statement prompted substantive independent discussion. Link a dated response within the window and explain the point of agreement or dispute. A popularity count or repost alone is insufficient.
+
+Show the speaker’s name or public handle, verified role if available, platform, date in the briefing time zone and direct links to the original and supporting evidence. Paraphrase in two sentences per language. State what the speaker said and why it matters to developers, including any material counterargument or correction with its source. Distinguish personal opinion, proposal and adopted policy. Add a new perspective if the topic appears above. Skip duplicate summaries.
+
 ## Chat briefing
 
 Show the cutoff, time zone, window and count of unique stories. Immediately below, show **오늘의 핵심 이슈 TOP 3 / Top 3 Stories** as a numbered list. For each, link the original and give a short, concrete bilingual headline about what changed or why it matters. Include its verified popularity signal. Mark only the first headline with 🏆. If fewer than three items qualify, show the actual number in the heading and briefly explain the shortfall in both languages.
@@ -87,19 +100,32 @@ HH:mm KST · 24h · N stories
 **언급된 곳 / Mentions** · [Source · author · YYYY-MM-DD](direct-URL) — 논의의 요점. / *Summarize the specific point.*
 ```
 
-Use a linked title for each item. Show its actual daily rank and daily star gain when verified, never lifetime stars. For unranked items use the best verified signal (e.g. GeekNews 8P). Omit missing numbers. When the signal and mention share a URL, link it once in Mentions and keep the metric in the title. Keep the same layout in quick mode. For empty sections use “확인된 소식 없음 / No verified items.” End with a short bilingual coverage line naming partial, inaccessible or stale sources. If nothing qualifies, return just the dated bilingual notice explaining why.
+Use a linked title for each item. Show its actual daily rank and daily star gain when verified, never lifetime stars. For unranked items use the best verified signal (e.g. GeekNews 8P). Omit missing numbers. When the signal and mention share a URL, link it once in Mentions and keep the metric in the title. Keep the same layout in quick mode. For empty story categories use “확인된 소식 없음 / No verified items.”
+
+Close the content with the following section. Omit only the links that do not apply. When stories qualify but no remarks do, use “확인된 발언 없음 / No verified remarks.” If there are only remarks, replace the headlines and story sections with a dated bilingual no-stories notice and still show the remarks. End with a short bilingual coverage line naming partial, inaccessible or stale sources. Keep rejected claims and speakers out of coverage notes. If neither qualifies, return just the dated bilingual notice explaining why.
+
+```markdown
+### 주목할 발언 / Notable Remarks
+
+**Speaker** · [Project role](role-URL) · [Platform · YYYY-MM-DD](original-URL) · [관련 토론 / Discussion](discussion-URL)
+
+발언의 요지를 설명합니다. 개발자에게 미치는 영향과 쟁점을 짚습니다.
+
+*Summarize the speaker’s point. Explain the practical impact and any dispute.*
+```
 
 ## Reuse with other skills
 
 If a follow-up skill is requested, use the object below as intermediate data and let the requested skill produce the final deliverable. Preserve URLs and caveats. If that skill is unavailable, say so and offer the data. Only when JSON itself is the final deliverable, return one JSON object without fences or commentary. Do not schedule, publish or send anything just because a briefing was requested.
 
-Use these six required top-level keys, even on failure.
+Use these seven required top-level keys, even on failure.
 
 - `as_of` — ISO 8601 timestamp string with UTC offset.
 - `window_hours` — positive number.
 - `coverage` — object with `github`, `x`, `geeknews`, `hackernews` and `reddit` each set to `ok`, `partial`, `unavailable` or `stale`.
 - `note_ko` and `note_en` — Korean and English coverage strings.
 - `items` — array grouped in fixed order (`models`, `products`, `skills`, `open_source`) with each story appearing once. Every item requires `category` (section key), `title`, `url`, `signal`, `signal_url`, `ko` and `en`. For ranked entries put the position first in `signal` (e.g. `GitHub #2 · +123 ★ today`) and link `signal_url` to the daily chart. Keep those seven fields as plain strings except that a redundant signal URL is null. Use absolute HTTPS links. Return an empty array and explain in the notes when nothing qualifies.
+- `remarks` — separate array in display order, empty if none qualify. Each entry has string fields `speaker`, `source` (platform), `date` (YYYY-MM-DD in the briefing time zone), `url` (original), `ko` and `en` (same summaries as chat). Include `role` and `role_url` together as strings or both null, and `discussion_url` as a string or null. Require at least one of the two supporting links. Use absolute HTTPS URLs. Never assign remarks a `top_rank`.
 
 Also require these fields on each item. Keep the original `ko` and `en` explanations intact.
 
