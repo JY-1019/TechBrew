@@ -2,9 +2,9 @@
 
 **A daily tech briefing in English and Korean for ChatGPT and Claude.**
 
-TechBrew is an open-source skill that starts with the [GitHub Trending daily chart](https://github.com/trending?since=daily) and checks X and GeekNews for context. It covers up to three stories in each of four categories. Each story includes the original link and three sentences per language explaining what it does, how it works and when you might use it.
+TechBrew is an open-source skill that starts with the [GitHub Trending daily chart](https://github.com/trending?since=daily) and checks X and GeekNews for context. It opens with the top three stories, then covers AI models, AI products, agent skills and open source in that order. Each story includes the original link and three sentences per language explaining what it does, how it works and when you might use it.
 
-TechBrew는 GitHub Trending의 일간 순위를 먼저 확인하고 X와 GeekNews에서 배경을 살핍니다. 네 분야에서 최대 3건씩 선정해 원문 링크를 달고, 무엇을 하는지, 어떻게 작동하는지, 언제 유용한지를 한국어와 영어로 각각 세 문장씩 설명합니다.
+TechBrew는 GitHub Trending의 일간 순위를 먼저 확인하고 X와 GeekNews에서 배경을 살핍니다. 오늘의 핵심 이슈 3건을 먼저 보여 주고 AI 모델, AI 제품, 인기 스킬, 오픈 소스 순으로 소개합니다. 각 소식에 원문 링크를 달고 무엇을 하는지, 어떻게 작동하는지, 언제 유용한지를 한국어와 영어로 각각 세 문장씩 설명합니다.
 
 [English guide](README.en.md) · [Sample briefing / 브리핑 예시](examples/2026-12-17.md)
 
@@ -43,13 +43,13 @@ In Codex you can also ask `$skill-installer install https://github.com/JY-1019/T
 
 Codex에서는 위 명령 대신 `$skill-installer`에 [스킬 폴더](https://github.com/JY-1019/TechBrew/tree/main/skills/techbrew) 주소를 전달해도 됩니다. 실시간 조회에는 웹 검색이 필요합니다. `$techbrew 한눈에`는 분야별로 한 건씩 골라 한국어와 영어로 각각 두 문장씩 설명합니다.
 
-To reuse the results with an installed spreadsheet skill, try the prompt below. JSON includes the cutoff, source coverage, bilingual notes and ranked items with original links. When `items` is empty, use `coverage`, `note_ko` and `note_en` to distinguish a day with no qualifying stories from a run that could not verify its sources.
+To reuse the results with an installed spreadsheet skill, try the prompt below. JSON keeps `items` in category order. Each item’s `top_rank` is its position in the opening list (1–3), or `null` for other stories. GitHub rank stays in `signal`. When `items` is empty, use `coverage`, `note_ko` and `note_en` to distinguish a day with no qualifying stories from a run that could not verify its sources.
 
 ```text
 Run $techbrew quick JSON. Use the spreadsheet skill to turn items into one row per story. Keep both languages, why each story matters now, dated mentions, links, cutoff and coverage notes.
 ```
 
-다른 스킬과 함께 쓸 때는 “`$techbrew 한눈에 JSON`을 실행하고 스프레드시트 스킬로 기사별 한 행씩 정리해 줘. 한영 요약, 지금 주목할 이유, 언급된 글과 날짜, 링크, 기준 시각과 출처별 확인 상태를 포함해 줘.”라고 요청하세요. `items`가 비어 있다면 `coverage`, `note_ko`, `note_en`에서 선정 기준을 충족한 소식이 없었는지, 출처 확인에 실패했는지 구분할 수 있습니다.
+다른 스킬과 함께 쓸 때는 “`$techbrew 한눈에 JSON`을 실행하고 스프레드시트 스킬로 기사별 한 행씩 정리해 줘. 한영 요약, 지금 주목할 이유, 언급된 글과 날짜, 링크, 기준 시각과 출처별 확인 상태를 포함해 줘.”라고 요청하세요. JSON의 `items`는 본문 순서이며, `top_rank`는 핵심 이슈의 순번(1~3)이고 나머지는 `null`입니다. GitHub 순위는 `signal`에 표시합니다. `items`가 비어 있다면 `coverage`, `note_ko`, `note_en`에서 선정 기준을 충족한 소식이 없었는지, 출처 확인에 실패했는지 구분할 수 있습니다.
 
 Both modes add **Why now** and **Mentions** after each explanation. Each item links to up to two dated posts, release notes or discussions (one in quick mode) and summarizes what each source says. If the reason for a spike is unknown, the briefing says so. JSON keeps the original fields and adds `why_now_ko`, `why_now_en` and `mentions` to each item. The array is empty when no mention can be verified.
 
@@ -79,11 +79,11 @@ Create a recurring task in [Claude Cowork → Scheduled](https://claude.ai/sched
 Claude Cowork의 [Scheduled](https://claude.ai/scheduled-task)에서 반복 작업을 만드세요. 스킬을 설치했다면 아래 두 프롬프트 중 하나를 사용하세요. 설치하지 않았다면 [SKILL.md](skills/techbrew/SKILL.md)의 `# TechBrew`부터 끝까지 복사해 넣으세요.
 
 ```text
-Use TechBrew for the full briefing. Prioritize GitHub Trending ranks. Explain each story in three sentences per language with an example and a source link. Add why it matters now and what dated sources say.
+Use TechBrew for the full briefing. Lead with the top three stories by GitHub Trending priority, then cover AI models, AI products, skills and open source in that order. Explain each story in three sentences per language with an example and a source link. Add why it matters now and what dated sources say.
 ```
 
 ```text
-TechBrew 전체 브리핑에서 GitHub Trending 일간 순위를 우선해 줘. 각 소식에 원문 링크를 달고 한국어와 영어로 각각 세 문장씩 활용 예시와 함께 설명해 줘. 지금 주목할 이유와 최근에 언급된 글의 날짜, 링크, 요점도 덧붙여 줘.
+TechBrew 전체 브리핑에서 GitHub 일간 순위를 우선해 이슈 TOP 3를 먼저 보여 줘. 본문은 AI 모델, AI 제품, 인기 스킬, 오픈 소스 순서로 정리해 줘. 각 소식에 원문 링크를 달고 한국어와 영어로 각각 세 문장씩 활용 예시와 함께 설명해 줘. 지금 주목할 이유와 최근에 언급된 글의 날짜, 링크, 요점도 덧붙여 줘.
 ```
 
 Save a daily schedule, for example at 8 AM in `Asia/Seoul`, and check the next run. Each briefing appears in its own Cowork session.
@@ -122,9 +122,9 @@ Enable web search and ask **“Give me today’s TechBrew briefing.”** Menus v
 
 | Category / 분야 | Coverage | 선정 대상 |
 | --- | --- | --- |
+| AI Models / AI 모델 | Model releases, weights, evaluations and capabilities | 새 모델, 공개 가중치, 성능 평가와 기능 변화 |
 | AI Products / AI 제품 | Apps, services and new features | 앱, 서비스, 새 기능 |
 | Trending Skills / 인기 스킬 | Agent skills and collections with a verifiable `SKILL.md` or equivalent | `SKILL.md` 등으로 동작을 확인할 수 있는 에이전트 스킬과 모음 |
-| AI Models / AI 모델 | Model releases, weights, evaluations and capabilities | 새 모델, 공개 가중치, 성능 평가와 기능 변화 |
 | Open Source / 오픈 소스 | Libraries, developer tools, infrastructure and community news | 라이브러리, 개발 도구, 인프라, 커뮤니티 소식 |
 
 By default, TechBrew looks back 24 hours from each run and displays the cutoff in Korea Standard Time (KST).
@@ -137,13 +137,13 @@ By default, TechBrew looks back 24 hours from each run and displays the cutoff i
 | [X](https://x.com/) | Reactions to original posts and independent discussions | 원 게시물의 반응과 독립적인 후속 논의 |
 | [GeekNews](https://news.hada.io/) | Front-page rank, points and comments. The [feed](https://news.hada.io/rss/news) provides timestamps and discussion links. | 순위, 포인트, 댓글. [공식 피드](https://news.hada.io/rss/news)에서 게시 시각과 토론 링크를 확인합니다. |
 
-TechBrew shows up to three of the highest-ranked selected repositories at the top. A label such as `GitHub #3` means third on the unfiltered daily chart, even if the project is first in its category. Daily star gains and social engagement never override that order.
+The **Top 3 Stories** list gives a linked headline in both languages for each pick. GitHub daily rank comes first. Verified stories from other sources fill any remaining places. If fewer than three stories qualify, the briefing explains the gap. A label such as `GitHub #3` means third on the unfiltered daily chart, even if the project is first in its category. Daily star gains and social engagement never override that order.
 
-Within each category, ranked projects take the first slots. Other verified stories can fill the remaining places. Each event appears once. If the chart is stale or unavailable, TechBrew flags the gap and uses other verified signals without inventing ranks. If nothing qualifies, it explains why.
+The full briefing aims for three stories per category, up to twelve in total. The opening headlines summarize those same stories. Within each category, ranked projects take the first slots. Other verified stories can fill the remaining places. Each event appears once. If the chart is stale or unavailable, TechBrew flags the gap and uses other verified signals without inventing ranks. If nothing qualifies, it explains why.
 
-선정한 저장소 중 GitHub 순위가 높은 프로젝트를 최대 3개까지 맨 위에 표시합니다. 분야에서 첫 번째로 소개해도 전체 언어 일간 순위가 3위라면 `GitHub #3`으로 표시합니다. 하루에 늘어난 별 수나 커뮤니티 반응으로 이 순서를 바꾸지 않습니다.
+맨 위의 **오늘의 핵심 이슈 TOP 3**에는 변화나 영향을 한영 제목과 원문 링크로 보여 줍니다. GitHub 일간 순위를 우선하고, 빈자리는 다른 출처에서 검증한 소식으로 채웁니다. 세 건에 못 미치면 이유를 표시합니다. 분야에서 첫 번째로 소개해도 전체 언어 일간 순위가 3위라면 `GitHub #3`으로 표시합니다. 하루에 늘어난 별 수나 커뮤니티 반응으로 이 순서를 바꾸지 않습니다.
 
-각 분야에서 순위에 오른 프로젝트를 먼저 선정하고 남은 자리에 검증된 다른 소식을 넣습니다. 같은 사건은 한 번만 다룹니다. 순위가 오래됐거나 확인할 수 없으면 그 사실을 알리고 다른 근거로 선정합니다. 기준을 충족하는 소식이 없으면 이유를 설명합니다.
+전체 브리핑은 분야별 3건씩 최대 12건입니다. 상단의 세 건은 본문에서 뽑아 별도로 집계하지 않습니다. 각 분야에서 순위에 오른 프로젝트를 먼저 선정하고 남은 자리에 검증된 다른 소식을 넣습니다. 같은 사건은 한 번만 다룹니다. 순위가 오래됐거나 확인할 수 없으면 그 사실을 알리고 다른 근거로 선정합니다. 기준을 충족하는 소식이 없으면 이유를 설명합니다.
 
 The headline-first format draws on Anthropic’s [Morning Note](https://github.com/anthropics/financial-services/blob/main/plugins/vertical-plugins/equity-research/skills/morning-note/SKILL.md). The coverage notes draw on [Market Briefing](https://github.com/itsdanli/market-briefing/blob/main/SKILL.md).
 

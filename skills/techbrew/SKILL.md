@@ -1,6 +1,6 @@
 ---
 name: techbrew
-description: "Run TechBrew for today’s bilingual tech briefing, 오늘의 IT 트렌드 or a daily AI and open-source roundup. Prioritize GitHub Trending rank, explain why each story matters now and link the discussions on GitHub, X and GeekNews. Supports quick highlights and verified JSON for other skills."
+description: "Run TechBrew for today’s bilingual tech briefing, 오늘의 IT 트렌드 or a daily AI and open-source roundup. Lead with three top stories, prioritize GitHub Trending rank, explain why each story matters now and link the discussions on GitHub, X and GeekNews. Supports quick highlights and verified JSON for other skills."
 license: MIT
 ---
 
@@ -24,16 +24,18 @@ Merge duplicate coverage and assign each event to its most specific section. Onl
 
 1. Within each section, select eligible ranked repositories first in ascending rank order (#1 before #2). Daily star gains, X engagement and GeekNews points cannot displace a higher-ranked entry.
 2. Fill remaining places with verified unranked stories. Favor independent corroboration, then strong engagement within a source, then recency. Never add unlike counts. If ranks cannot be verified, use this fallback for the whole briefing, omit ranks and flag the limitation.
-3. Lead with the highest-ranked selected repository. Sort sections by their best selected rank, then use the section order below for unranked sections. When there are no ranked picks, lead with the strongest available story and its section. Keep actual GitHub ranks even when there are gaps.
+3. After applying the section limits, choose three distinct **Top Stories** from the selected items across all categories. Take ranked items in global GitHub order first. Fill any remaining spots with the strongest unranked items using step 2, even when no GitHub ranks are available. Keep the actual GitHub positions, including gaps. The Top 3 order never changes the section order.
 
 ## Sections and limits
 
+Always present the detailed sections in this order, even when an open-source project is the top story. Keep the same order in quick mode and JSON.
+
+- `models` · AI 모델 / AI Models — models, weights, capabilities and evaluations.
 - `products` · AI 제품 / AI Products — apps, services and features.
 - `skills` · 인기 스킬 / Trending Skills — reusable agent skills or packs with a verified SKILL.md or equivalent installable definition. Exclude generic AI tools and prompt lists.
-- `models` · AI 모델 / AI Models — models, weights, capabilities and evaluations.
 - `open_source` · 오픈 소스 / Open Source — libraries, infrastructure and ecosystem news. Verify licenses before calling projects open source.
 
-Keep up to three stories per section. For “한눈에” or “quick”, select only the first per section. Include all four sections unless the user narrows the scope. Never pad results. Apply the same ranking and explanation rules to chat and JSON.
+In full mode select three distinct stories per section whenever possible, never more than three (twelve total at most). For “한눈에” or “quick”, select only the first per section. Include all four sections unless the user narrows the scope. If fewer than three stories are selected overall, recheck all available sources for qualifying stories within the window and limits. Never pad results. Apply the same ranking and explanation rules to chat and JSON.
 
 ## Explain each story
 
@@ -52,17 +54,23 @@ Check that each event in Why now has a matching direct link in that item’s Men
 
 ## Chat briefing
 
-Show the cutoff, time zone, window and number of unique stories. Immediately below, link up to three highest-ranked **selected** repositories in global order with their actual daily positions. This index does not count as extra stories. Omit it if no ranks are verified. Mark only the lead story with 🏆. Replace all example values.
+Show the cutoff, time zone, window and count of unique stories. Immediately below, show **오늘의 핵심 이슈 TOP 3 / Top 3 Stories** as a numbered list. For each, link the original and give a short, concrete bilingual headline about what changed or why it matters. Include its verified popularity signal. Mark only the first headline with 🏆. If fewer than three items qualify, show the actual number in the heading and briefly explain the shortfall in both languages.
+
+Then give the full explanation of each selected item once in its own section, including the top stories. The headlines do not increase the story count. Replace all placeholders in this layout and use each section heading listed above.
 
 ```markdown
 ## ☕ TechBrew · YYYY-MM-DD
 HH:mm KST · 24h · N stories
 
-**GitHub Trending · Today** · [#2 owner/project](repo-URL) · [#5 owner/other](other-URL)
+### 오늘의 핵심 이슈 TOP 3 / Top 3 Stories
 
-### AI 제품 / AI Products
+1. 🏆 **[Name](primary-URL)** · GitHub #2 — 핵심 변화 / *Key change*
+2. **[Name](primary-URL)** · GitHub #5 — 주요 영향 / *Who is affected*
+3. **[Name](primary-URL)** · GeekNews 8P — 논의 쟁점 / *What is being debated*
 
-🏆 **[Name](primary-URL)** · [GitHub #2 · +123 ★ today](signal-URL)
+### AI 모델 / AI Models
+
+**[Name](primary-URL)** · [GitHub #2 · +123 ★ today](signal-URL)
 
 한국어로 대상과 기능, 작동 방식, 구체적인 활용 사례를 설명합니다.
 
@@ -85,9 +93,10 @@ Use these six required top-level keys, even on failure.
 - `window_hours` — positive number.
 - `coverage` — object with `github`, `x`, `geeknews` each set to `ok`, `partial`, `unavailable` or `stale`.
 - `note_ko` and `note_en` — Korean and English coverage strings.
-- `items` — array in briefing order, top pick first. Every item requires `category` (section key), `title`, `url`, `signal`, `signal_url`, `ko` and `en`. For ranked entries put the position first in `signal` (e.g. `GitHub #2 · +123 ★ today`) and link `signal_url` to the daily chart. Keep those seven fields as plain strings except that a redundant signal URL is null. Use absolute HTTPS links. Return an empty array and explain in the notes when nothing qualifies.
+- `items` — array grouped in fixed order (`models`, `products`, `skills`, `open_source`) with each story appearing once. Every item requires `category` (section key), `title`, `url`, `signal`, `signal_url`, `ko` and `en`. For ranked entries put the position first in `signal` (e.g. `GitHub #2 · +123 ★ today`) and link `signal_url` to the daily chart. Keep those seven fields as plain strings except that a redundant signal URL is null. Use absolute HTTPS links. Return an empty array and explain in the notes when nothing qualifies.
 
 Also require these fields on each item. Keep the original `ko` and `en` explanations intact.
 
+- `top_rank` — integer 1, 2 or 3 for the corresponding Top Story, null otherwise. Use consecutive positions starting at 1, independent of GitHub rank and array position. For fewer than three items, explain the shortfall in the coverage notes.
 - `why_now_ko` and `why_now_en` — plain strings with the same timely context or uncertainty as in chat.
 - `mentions` — array of objects with string fields `source` (platform and author or project), `date` (YYYY-MM-DD in the briefing time zone), `url` (direct HTTPS link), `ko` and `en` (the point made). Use an empty array when none can be verified.

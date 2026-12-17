@@ -2,7 +2,7 @@
 
 **English** · [English + 한국어](README.md)
 
-TechBrew is an open-source skill that starts with the [GitHub Trending daily chart](https://github.com/trending?since=daily) and checks X and GeekNews for context. It covers up to three stories in each of four categories. Each story includes the original link and three sentences per language explaining what it does, how it works and when you might use it.
+TechBrew is an open-source skill that starts with the [GitHub Trending daily chart](https://github.com/trending?since=daily) and checks X and GeekNews for context. It opens with the top three stories, then covers AI models, AI products, agent skills and open source in that order. Each story includes the original link and three sentences per language explaining what it does, how it works and when you might use it.
 
 > **AI Products / AI 제품** · Illustrative example
 >
@@ -37,7 +37,7 @@ npx skills add JY-1019/TechBrew --skill techbrew -g -a claude-code
 
 In Codex you can also ask `$skill-installer install https://github.com/JY-1019/TechBrew/tree/main/skills/techbrew`. Use one install method per client. Web search is required for live results. Quick mode keeps one story per category with two sentences per language.
 
-To reuse the results with an installed spreadsheet skill, try the prompt below. JSON includes the cutoff, source coverage, bilingual notes and ranked items with original links. When `items` is empty, use `coverage`, `note_ko` and `note_en` to distinguish a day with no qualifying stories from a run that could not verify its sources.
+To reuse the results with an installed spreadsheet skill, try the prompt below. JSON keeps `items` in category order. Each item’s `top_rank` is its position in the opening list (1–3), or `null` for other stories. GitHub rank stays in `signal`. When `items` is empty, use `coverage`, `note_ko` and `note_en` to distinguish a day with no qualifying stories from a run that could not verify its sources.
 
 ```text
 Run $techbrew quick JSON. Use the spreadsheet skill to turn items into one row per story. Keep both languages, why each story matters now, dated mentions, links, cutoff and coverage notes.
@@ -63,7 +63,7 @@ Choose one of the options below using an account with web search. No separate se
 2. Create a recurring task under [Scheduled](https://claude.ai/scheduled-task) in Claude Cowork. If you installed the skill, use the prompt below. Otherwise, paste the full instructions.
 
    ```text
-   Use TechBrew for the full briefing. Prioritize GitHub Trending ranks. Explain each story in three sentences per language with an example and a source link. Add why it matters now and what dated sources say.
+   Use TechBrew for the full briefing. Lead with the top three stories by GitHub Trending priority, then cover AI models, AI products, skills and open source in that order. Explain each story in three sentences per language with an example and a source link. Add why it matters now and what dated sources say.
    ```
 
 3. Save a daily schedule, for example at 8 AM in `Asia/Seoul`. Check the next run time. Each briefing appears in its own Cowork session.
@@ -94,9 +94,9 @@ After installation, enable web search and ask “Give me today's TechBrew briefi
 
 | Category | Coverage |
 | --- | --- |
+| AI Models | Releases, model weights, evaluations and capability changes |
 | AI Products | Apps, services and new user-facing features |
 | Trending Skills | Reusable agent skills and collections with a verifiable `SKILL.md` or equivalent definition |
-| AI Models | Releases, model weights, evaluations and capability changes |
 | Open Source | Libraries, developer tools, infrastructure and community developments |
 
 By default the briefing looks back 24 hours from each run and displays the cutoff in Korea Standard Time. The ranking draws on these signals.
@@ -105,9 +105,9 @@ By default the briefing looks back 24 hours from each run and displays the cutof
 - [X](https://x.com/) provides reactions to original posts and independent follow-up discussions.
 - [GeekNews](https://news.hada.io/) provides front-page placement, points and comments. Its [official feed](https://news.hada.io/rss/news) supplies timestamps and discussion links.
 
-TechBrew shows up to three of the highest-ranked selected repositories at the top. A label such as `GitHub #3` means third on the unfiltered daily chart, even if the project is first in its category. Daily star gains and social engagement never override that order.
+The **Top 3 Stories** list gives a linked headline in both languages for each pick. GitHub daily rank comes first. Verified stories from other sources fill any remaining places. If fewer than three stories qualify, the briefing explains the gap. A label such as `GitHub #3` means third on the unfiltered daily chart, even if the project is first in its category. Daily star gains and social engagement never override that order.
 
-Within each category, ranked projects take the first slots. Other verified stories can fill the remaining places. Each event appears once. If the chart is stale or unavailable, TechBrew flags the gap and uses other verified signals without inventing ranks. If nothing qualifies, it explains why.
+The full briefing aims for three stories per category, up to twelve in total. The opening headlines summarize those same stories. Within each category, ranked projects take the first slots. Other verified stories can fill the remaining places. Each event appears once. If the chart is stale or unavailable, TechBrew flags the gap and uses other verified signals without inventing ranks. If nothing qualifies, it explains why.
 
 The headline-first format draws on Anthropic’s [Morning Note](https://github.com/anthropics/financial-services/blob/main/plugins/vertical-plugins/equity-research/skills/morning-note/SKILL.md). The coverage notes draw on [Market Briefing](https://github.com/itsdanli/market-briefing/blob/main/SKILL.md).
 
