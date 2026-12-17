@@ -2,17 +2,17 @@
 
 **English** · [English + 한국어](README.md)
 
-TechBrew is an open-source skill that brings the past 24 hours of tech news from GitHub, X and GeekNews into ChatGPT or Claude. Each briefing covers up to three stories per category, twelve in total. Every item has a source link, one sentence in Korean and one in English.
+TechBrew is an open-source skill that starts with the [GitHub Trending daily chart](https://github.com/trending?since=daily) and checks X and GeekNews for context. It covers up to three stories in each of four categories. Each story includes the original link and three sentences per language explaining what it does, how it works and when you might use it.
 
 > **AI Products / AI 제품** · Illustrative example
 >
-> 🏆 **[Hyperframes](https://github.com/heygen-com/hyperframes)** · GitHub Trending
+> **[HyperFrames](https://github.com/heygen-com/hyperframes)** · [GitHub #3 · +2,118 ★ on Dec 17, 2026](examples/2026-12-17.md)
 >
-> HeyGen’s editor turns HTML into MP4, so developers can edit video scenes in code.
+> HyperFrames lets developers create videos using familiar web tools. It renders scenes built with HTML, CSS and JavaScript as MP4 files. A team could reuse a product demo by replacing the screenshots and captions for each release.
 >
-> HeyGen의 편집기는 HTML을 MP4로 변환해 개발자가 코드로 영상 장면을 편집할 수 있습니다.
+> HyperFrames는 개발자가 익숙한 웹 기술로 영상을 만들 수 있는 편집기입니다. HTML, CSS, JavaScript로 구성한 장면을 MP4 파일로 변환합니다. 제품 데모를 한 번 만들어 두면 새 버전을 출시할 때 화면과 자막만 바꿔 재사용할 수 있습니다.
 
-[Read a full sample briefing](examples/2026-12-12.md)
+[Read a sample briefing](examples/2026-12-17.md)
 
 ## Quick start
 
@@ -31,7 +31,7 @@ npx skills add JY-1019/TechBrew --skill techbrew -g -a claude-code
 | [Codex](https://learn.chatgpt.com/docs/build-skills) | `$techbrew` | `$techbrew quick` | `$techbrew JSON` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `/techbrew` | `/techbrew quick` | `/techbrew JSON` |
 
-In Codex you can also ask `$skill-installer install https://github.com/JY-1019/TechBrew/tree/main/skills/techbrew`. Use one install method per client. Web search is required for live results.
+In Codex you can also ask `$skill-installer install https://github.com/JY-1019/TechBrew/tree/main/skills/techbrew`. Use one install method per client. Web search is required for live results. Quick mode keeps one story per category with two sentences per language.
 
 To reuse the results with an installed spreadsheet skill, try the prompt below. JSON includes the cutoff, source coverage, bilingual notes and ranked items with original links. When `items` is empty, use `coverage`, `note_ko` and `note_en` to distinguish a day with no qualifying stories from a run that could not verify its sources.
 
@@ -57,7 +57,7 @@ Choose one of the options below using an account with web search. No separate se
 2. Create a recurring task under [Scheduled](https://claude.ai/scheduled-task) in Claude Cowork. If you installed the skill, use the prompt below. Otherwise, paste the full instructions.
 
    ```text
-   Use TechBrew to pick up to three of today’s most popular verified stories per category. Summarize each in English and Korean with a link to the original source.
+   Use TechBrew for the full briefing. Prioritize GitHub Trending ranks. Explain each story in three sentences per language with an example and a source link.
    ```
 
 3. Save a daily schedule, for example at 8 AM in `Asia/Seoul`. Check the next run time. Each briefing appears in its own Cowork session.
@@ -99,7 +99,9 @@ By default the briefing looks back 24 hours from each run and displays the cutof
 - [X](https://x.com/) provides reactions to original posts and independent follow-up discussions.
 - [GeekNews](https://news.hada.io/) provides front-page placement, points and comments. Its [official feed](https://news.hada.io/rss/news) supplies timestamps and discussion links.
 
-TechBrew compares engagement within each source and favors independent attention across sources. Each event appears in only one category. The briefing flags coverage gaps and returns fewer than three items when evidence is thin. If live verification fails entirely, it reports that limitation alone.
+TechBrew shows up to three of the highest-ranked selected repositories at the top. A label such as `GitHub #3` means third on the unfiltered daily chart, even if the project is first in its category. Daily star gains and social engagement never override that order.
+
+Within each category, ranked projects take the first slots. Other verified stories can fill the remaining places. Each event appears once. If the chart is stale or unavailable, TechBrew flags the gap and uses other verified signals without inventing ranks. If nothing qualifies, it explains why.
 
 The headline-first format draws on Anthropic’s [Morning Note](https://github.com/anthropics/financial-services/blob/main/plugins/vertical-plugins/equity-research/skills/morning-note/SKILL.md). The coverage notes draw on [Market Briefing](https://github.com/itsdanli/market-briefing/blob/main/SKILL.md).
 

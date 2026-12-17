@@ -2,19 +2,19 @@
 
 **A daily tech briefing in English and Korean for ChatGPT and Claude.**
 
-TechBrew is an open-source skill that finds what’s trending on GitHub, X and GeekNews over the past 24 hours. It picks up to three stories in each of four categories. Each story comes with a source link and one sentence in each language.
+TechBrew is an open-source skill that starts with the [GitHub Trending daily chart](https://github.com/trending?since=daily) and checks X and GeekNews for context. It covers up to three stories in each of four categories. Each story includes the original link and three sentences per language explaining what it does, how it works and when you might use it.
 
-TechBrew는 GitHub, X, GeekNews에서 지난 24시간 동안 주목받은 기술 소식을 골라 ChatGPT와 Claude에서 전해 주는 오픈 소스 스킬입니다. 네 분야에서 최대 3개씩, 하루 최대 12개를 선정해 각 소식에 원문 링크를 달고 영어와 한국어로 한 문장씩 요약합니다.
+TechBrew는 GitHub Trending의 일간 순위를 먼저 확인하고 X와 GeekNews에서 배경을 살핍니다. 네 분야에서 최대 3건씩 선정해 원문 링크를 달고, 무엇을 하는지, 어떻게 작동하는지, 언제 유용한지를 한국어와 영어로 각각 세 문장씩 설명합니다.
 
-[English guide](README.en.md) · [Full sample / 전체 브리핑 예시](examples/2026-12-12.md)
+[English guide](README.en.md) · [Sample briefing / 브리핑 예시](examples/2026-12-17.md)
 
 > **AI Products / AI 제품** · Illustrative example / 형식 예시
 >
-> 🏆 **[Hyperframes](https://github.com/heygen-com/hyperframes)** · GitHub Trending
+> **[HyperFrames](https://github.com/heygen-com/hyperframes)** · [GitHub #3 · +2,118 ★ on Dec 17, 2026](examples/2026-12-17.md)
 >
-> HeyGen’s editor turns HTML into MP4, so developers can edit video scenes in code.
+> HyperFrames lets developers create videos using familiar web tools. It renders scenes built with HTML, CSS and JavaScript as MP4 files. A team could reuse a product demo by replacing the screenshots and captions for each release.
 >
-> HeyGen의 편집기는 HTML을 MP4로 변환해 개발자가 코드로 영상 장면을 편집할 수 있습니다.
+> HyperFrames는 개발자가 익숙한 웹 기술로 영상을 만들 수 있는 편집기입니다. HTML, CSS, JavaScript로 구성한 장면을 MP4 파일로 변환합니다. 제품 데모를 한 번 만들어 두면 새 버전을 출시할 때 화면과 자막만 바꿔 재사용할 수 있습니다.
 
 ## Quick start / 빠른 시작
 
@@ -35,9 +35,9 @@ npx skills add JY-1019/TechBrew --skill techbrew -g -a claude-code
 | [Codex](https://learn.chatgpt.com/docs/build-skills) | `$techbrew` | `$techbrew quick` | `$techbrew JSON` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `/techbrew` | `/techbrew quick` | `/techbrew JSON` |
 
-In Codex you can also ask `$skill-installer install https://github.com/JY-1019/TechBrew/tree/main/skills/techbrew`. Use one install method per client. Web search is required for live results.
+In Codex you can also ask `$skill-installer install https://github.com/JY-1019/TechBrew/tree/main/skills/techbrew`. Use one install method per client. Web search is required for live results. Quick mode keeps one story per category with two sentences per language.
 
-Codex에서는 위 명령 대신 `$skill-installer`에 [스킬 폴더](https://github.com/JY-1019/TechBrew/tree/main/skills/techbrew) 주소를 전달해도 됩니다. 실시간 조회에는 웹 검색이 필요합니다. `$techbrew 한눈에`는 분야별로 한 건씩만 보여 줍니다.
+Codex에서는 위 명령 대신 `$skill-installer`에 [스킬 폴더](https://github.com/JY-1019/TechBrew/tree/main/skills/techbrew) 주소를 전달해도 됩니다. 실시간 조회에는 웹 검색이 필요합니다. `$techbrew 한눈에`는 분야별로 한 건씩 골라 한국어와 영어로 각각 두 문장씩 설명합니다.
 
 To reuse the results with an installed spreadsheet skill, try the prompt below. JSON includes the cutoff, source coverage, bilingual notes and ranked items with original links. When `items` is empty, use `coverage`, `note_ko` and `note_en` to distinguish a day with no qualifying stories from a run that could not verify its sources.
 
@@ -71,11 +71,11 @@ Create a recurring task in [Claude Cowork → Scheduled](https://claude.ai/sched
 Claude Cowork의 [Scheduled](https://claude.ai/scheduled-task)에서 반복 작업을 만드세요. 스킬을 설치했다면 아래 두 프롬프트 중 하나를 사용하세요. 설치하지 않았다면 [SKILL.md](skills/techbrew/SKILL.md)의 `# TechBrew`부터 끝까지 복사해 넣으세요.
 
 ```text
-Use TechBrew to pick up to three of today’s most popular verified stories per category. Summarize each in English and Korean with a link to the original source.
+Use TechBrew for the full briefing. Prioritize GitHub Trending ranks. Explain each story in three sentences per language with an example and a source link.
 ```
 
 ```text
-TechBrew로 오늘 화제가 된 기술 소식 중 검증된 내용을 분야별로 최대 3개씩 골라 원문 링크와 함께 영어와 한국어로 요약해 줘.
+TechBrew 전체 브리핑에서 GitHub Trending 일간 순위를 우선해 줘. 각 소식에 원문 링크를 달고 한국어와 영어로 각각 세 문장씩 활용 예시와 함께 설명해 줘.
 ```
 
 Save a daily schedule, for example at 8 AM in `Asia/Seoul`, and check the next run. Each briefing appears in its own Cowork session.
@@ -129,9 +129,13 @@ By default, TechBrew looks back 24 hours from each run and displays the cutoff i
 | [X](https://x.com/) | Reactions to original posts and independent discussions | 원 게시물의 반응과 독립적인 후속 논의 |
 | [GeekNews](https://news.hada.io/) | Front-page rank, points and comments. The [feed](https://news.hada.io/rss/news) provides timestamps and discussion links. | 순위, 포인트, 댓글. [공식 피드](https://news.hada.io/rss/news)에서 게시 시각과 토론 링크를 확인합니다. |
 
-TechBrew compares engagement within each source and favors stories that independently draw attention across sources. Each event appears once. If a source is unavailable, the briefing flags the gap. If fewer than three stories qualify, it lists only verified items. If nothing can be verified live, it reports that limitation alone.
+TechBrew shows up to three of the highest-ranked selected repositories at the top. A label such as `GitHub #3` means third on the unfiltered daily chart, even if the project is first in its category. Daily star gains and social engagement never override that order.
 
-출처별로 반응을 비교하고 여러 곳에서 독립적으로 주목받은 소식을 우선합니다. 같은 사건은 한 번만 싣습니다. 확인하지 못한 출처는 표시하고, 검증된 소식이 부족하면 3개보다 적게 싣습니다. 실시간 확인이 전혀 불가능하면 그 사실만 알립니다.
+Within each category, ranked projects take the first slots. Other verified stories can fill the remaining places. Each event appears once. If the chart is stale or unavailable, TechBrew flags the gap and uses other verified signals without inventing ranks. If nothing qualifies, it explains why.
+
+선정한 저장소 중 GitHub 순위가 높은 프로젝트를 최대 3개까지 맨 위에 표시합니다. 분야에서 첫 번째로 소개해도 전체 언어 일간 순위가 3위라면 `GitHub #3`으로 표시합니다. 하루에 늘어난 별 수나 커뮤니티 반응으로 이 순서를 바꾸지 않습니다.
+
+각 분야에서 순위에 오른 프로젝트를 먼저 선정하고 남은 자리에 검증된 다른 소식을 넣습니다. 같은 사건은 한 번만 다룹니다. 순위가 오래됐거나 확인할 수 없으면 그 사실을 알리고 다른 근거로 선정합니다. 기준을 충족하는 소식이 없으면 이유를 설명합니다.
 
 The headline-first format draws on Anthropic’s [Morning Note](https://github.com/anthropics/financial-services/blob/main/plugins/vertical-plugins/equity-research/skills/morning-note/SKILL.md). The coverage notes draw on [Market Briefing](https://github.com/itsdanli/market-briefing/blob/main/SKILL.md).
 
