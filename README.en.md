@@ -107,6 +107,8 @@ By default the briefing looks back 24 hours from each run and displays the cutof
 
 The **Top 3 Stories** list gives a linked headline in both languages for each pick. GitHub daily rank comes first. Verified stories from other sources fill any remaining places. If fewer than three stories qualify, the briefing explains the gap. A label such as `GitHub #3` means third on the unfiltered daily chart, even if the project is first in its category. Daily star gains and social engagement never override that order.
 
+**Trending Skills** keeps the highest-ranked eligible skill repositories even if they appeared yesterday. If the first two are at GitHub #6 and #14, they keep those positions and a verified unranked skill can fill the third slot. A pack counts once. Its rank belongs to the pack, never to each skill inside it.
+
 The full briefing aims for three stories per category, up to twelve in total. The opening headlines summarize those same stories. Within each category, ranked projects take the first slots. Other verified stories can fill the remaining places. Each event appears once. If the chart is stale or unavailable, TechBrew flags the gap and uses other verified signals without inventing ranks. If nothing qualifies, it explains why.
 
 The headline-first format draws on Anthropic’s [Morning Note](https://github.com/anthropics/financial-services/blob/main/plugins/vertical-plugins/equity-research/skills/morning-note/SKILL.md). The coverage notes draw on [Market Briefing](https://github.com/itsdanli/market-briefing/blob/main/SKILL.md).

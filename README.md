@@ -139,9 +139,13 @@ By default, TechBrew looks back 24 hours from each run and displays the cutoff i
 
 The **Top 3 Stories** list gives a linked headline in both languages for each pick. GitHub daily rank comes first. Verified stories from other sources fill any remaining places. If fewer than three stories qualify, the briefing explains the gap. A label such as `GitHub #3` means third on the unfiltered daily chart, even if the project is first in its category. Daily star gains and social engagement never override that order.
 
+**Trending Skills** keeps the highest-ranked eligible skill repositories even if they appeared yesterday. If the first two are at GitHub #6 and #14, they keep those positions and a verified unranked skill can fill the third slot. A pack counts once. Its rank belongs to the pack, never to each skill inside it.
+
 The full briefing aims for three stories per category, up to twelve in total. The opening headlines summarize those same stories. Within each category, ranked projects take the first slots. Other verified stories can fill the remaining places. Each event appears once. If the chart is stale or unavailable, TechBrew flags the gap and uses other verified signals without inventing ranks. If nothing qualifies, it explains why.
 
 맨 위의 **오늘의 핵심 이슈 TOP 3**에는 변화나 영향을 한영 제목과 원문 링크로 보여 줍니다. GitHub 일간 순위를 우선하고, 빈자리는 다른 출처에서 검증한 소식으로 채웁니다. 세 건에 못 미치면 이유를 표시합니다. 분야에서 첫 번째로 소개해도 전체 언어 일간 순위가 3위라면 `GitHub #3`으로 표시합니다. 하루에 늘어난 별 수나 커뮤니티 반응으로 이 순서를 바꾸지 않습니다.
+
+**인기 스킬**은 어제 소개했어도 오늘 GitHub 일간 순위에 오른 스킬 저장소를 순위대로 먼저 싣습니다. 예를 들어 전체 6위와 14위가 스킬 저장소라면 그 순위를 그대로 표시하고, 남은 한 자리만 순위가 확인되지 않은 다른 스킬로 채울 수 있습니다. 스킬 모음은 한 건으로 집계하며 개별 스킬에 모음의 순위를 붙이지 않습니다.
 
 전체 브리핑은 분야별 3건씩 최대 12건입니다. 상단의 세 건은 본문에서 뽑아 별도로 집계하지 않습니다. 각 분야에서 순위에 오른 프로젝트를 먼저 선정하고 남은 자리에 검증된 다른 소식을 넣습니다. 같은 사건은 한 번만 다룹니다. 순위가 오래됐거나 확인할 수 없으면 그 사실을 알리고 다른 근거로 선정합니다. 기준을 충족하는 소식이 없으면 이유를 설명합니다.
 

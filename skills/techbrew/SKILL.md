@@ -20,7 +20,11 @@ Require recent attention on at least one source within the window. A current dai
 
 ## Rank and select
 
-Merge duplicate coverage and assign each event to its most specific section. Only a ranked repository or the project it directly represents can use its position. Never transfer a collection’s rank to an individual skill. With a prior briefing, avoid repeats unless something materially changed, including a verified move up the chart. Compare positions only across equivalent daily snapshots.
+Merge duplicate coverage and assign each event to its most specific section. Only a ranked repository or the project it directly represents can use its position. Avoid repeating yesterday’s stories without a material change, except for currently ranked skills. Compare positions only across equivalent daily snapshots.
+
+**Trending Skills** — scan the entire available daily chart for repositories that distribute skills, including packs with nested definitions. Verify a distributed `SKILL.md` or equivalent before selection. A tool’s internal development skills alone do not qualify. Count a ranked pack once under its own name and never transfer its rank to a bundled skill.
+
+Take the highest-ranked eligible skill repositories up to the section limit, even if covered yesterday at the same or a higher position. Describe continued attention accurately. Only use unranked skills for vacancies. Show each ranked skill’s original global position beside its name, linked to the daily chart in the detailed section. For example, if the first two skills appear at #6 and #14, keep both numbers even when an unranked skill is going viral on X.
 
 1. Within each section, select eligible ranked repositories first in ascending rank order (#1 before #2). Daily star gains, X engagement and GeekNews points cannot displace a higher-ranked entry.
 2. Fill remaining places with verified unranked stories. Favor independent corroboration, then strong engagement within a source, then recency. Never add unlike counts. If ranks cannot be verified, use this fallback for the whole briefing, omit ranks and flag the limitation.
