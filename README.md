@@ -1,9 +1,23 @@
 # TechBrew
 
-[English](README.en.md) · [한눈에 보기](examples/2026-12-17-quick.md) · [상세 예시](examples/2026-12-17.md) · [스킬 원문](skills/techbrew/SKILL.md)
+[English](README.en.md) · [바로 써 보기](#바로-써-보기) · [스킬 원문](skills/techbrew/SKILL.md)
 
-TechBrew는 GitHub Trending과 개발자 토론에서 지난 24시간의 주요 소식을 골라 **한국어와 영어로** 전하는 브리핑 스킬입니다.
-오늘의 TOP 3를 먼저 보고, AI 모델 · AI 제품 · 인기 스킬 · 오픈 소스 순으로 활용 예시와 원문을 살펴보세요.
+TechBrew는 지난 24시간 동안 GitHub Trending과 개발자 커뮤니티에서 주목받은 AI와 오픈 소스 소식을 **한국어와 영어로** 정리하는 스킬입니다.
+
+## 실행 예시
+
+`$techbrew quick` · 2026-12-17 22:39 KST · 브리핑 일부
+
+**TOP 3** 🏆 [Matt’s Skills](https://github.com/mattpocock/skills) ② [Opensky](https://github.com/saadkamal/opensky) ③ [Gemini](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)
+
+| 분야 · 반응 | 핵심 변화와 활용 / What it means |
+| --- | --- |
+| **AI 모델** · [HN 335P](https://news.ycombinator.com/item?id=50925298) | **[Gemini Live Duplex 1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)** · 말하면서도 음성과 영상을 이해합니다. 설명 도중 풀이를 보여 주며 질문할 수 있습니다.<br>*It listens and watches as it speaks. You can show your work and ask a question mid-answer.* |
+| **AI 제품** · [HN 551P](https://news.ycombinator.com/item?id=50920909) | **[Opensky 0.9.0](https://github.com/saadkamal/opensky/releases/tag/v0.9.0)** · Mac과 Windows에서 음성 인식을 기본 지원합니다. 설치 직후 말로 앱을 열 수 있습니다.<br>*Voice input is built in on Mac and Windows. You can launch apps by voice right away.* |
+| **인기 스킬** · [GitHub #2 · +1,341★](https://github.com/trending?since=daily) | **[Matt Pocock’s Skills](https://github.com/mattpocock/skills)** · Wayfinder가 계획 속 [미정 항목을 되묻습니다](https://github.com/mattpocock/skills/pull/1621). 예를 들어 환불 기준이 정해져야 결제 계획을 마칩니다.<br>*Wayfinder checks for pending decisions. An unresolved refund policy can keep a checkout plan open.* |
+| **오픈 소스** · [HN 238P](https://news.ycombinator.com/item?id=50928992) | **[PgBouncer 1.26.2](https://www.pgbouncer.org/changelog.html#pgbouncer-126x)** · 여러 앱이 PostgreSQL 연결을 재사용하도록 돕습니다. [이전 사용자의 권한이 남는지 검사하자는 제안](https://news.ycombinator.com/item?id=50934471)이 나왔습니다.<br>*Apps can reuse PostgreSQL connections. A developer proposed testing for leftover user permissions.* |
+
+[이 브리핑 전체 보기](examples/2026-12-17-quick.md) · [상세 브리핑 예시](examples/2026-12-17.md)
 
 ## 바로 써 보기
 

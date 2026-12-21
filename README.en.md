@@ -1,9 +1,23 @@
 # TechBrew
 
-[한국어](README.md) · [Quick sample](examples/2026-12-17-quick.md) · [Full format](examples/2026-12-17.md) · [Skill instructions](skills/techbrew/SKILL.md)
+[한국어](README.md) · [Quick start](#quick-start) · [Skill instructions](skills/techbrew/SKILL.md)
 
-TechBrew is a skill that turns the past 24 hours of GitHub trends and developer discussions into a briefing **in English and Korean**.
-Start with the top three stories, then explore AI models, AI products, trending skills and open source with practical examples and links to the originals.
+TechBrew is a skill that summarizes the past 24 hours of AI and open source news **in English and Korean**, drawing on GitHub Trending and developer discussions.
+
+## Sample output
+
+`$techbrew quick` · 2026-12-17 22:39 KST · Briefing excerpt
+
+**TOP 3** 🏆 [Matt’s Skills](https://github.com/mattpocock/skills) ② [Opensky](https://github.com/saadkamal/opensky) ③ [Gemini](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)
+
+| 분야 · 반응 | 핵심 변화와 활용 / What it means |
+| --- | --- |
+| **AI 모델** · [HN 335P](https://news.ycombinator.com/item?id=50925298) | **[Gemini Live Duplex 1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)** · 말하면서도 음성과 영상을 이해합니다. 설명 도중 풀이를 보여 주며 질문할 수 있습니다.<br>*It listens and watches as it speaks. You can show your work and ask a question mid-answer.* |
+| **AI 제품** · [HN 551P](https://news.ycombinator.com/item?id=50920909) | **[Opensky 0.9.0](https://github.com/saadkamal/opensky/releases/tag/v0.9.0)** · Mac과 Windows에서 음성 인식을 기본 지원합니다. 설치 직후 말로 앱을 열 수 있습니다.<br>*Voice input is built in on Mac and Windows. You can launch apps by voice right away.* |
+| **인기 스킬** · [GitHub #2 · +1,341★](https://github.com/trending?since=daily) | **[Matt Pocock’s Skills](https://github.com/mattpocock/skills)** · Wayfinder가 계획 속 [미정 항목을 되묻습니다](https://github.com/mattpocock/skills/pull/1621). 예를 들어 환불 기준이 정해져야 결제 계획을 마칩니다.<br>*Wayfinder checks for pending decisions. An unresolved refund policy can keep a checkout plan open.* |
+| **오픈 소스** · [HN 238P](https://news.ycombinator.com/item?id=50928992) | **[PgBouncer 1.26.2](https://www.pgbouncer.org/changelog.html#pgbouncer-126x)** · 여러 앱이 PostgreSQL 연결을 재사용하도록 돕습니다. [이전 사용자의 권한이 남는지 검사하자는 제안](https://news.ycombinator.com/item?id=50934471)이 나왔습니다.<br>*Apps can reuse PostgreSQL connections. A developer proposed testing for leftover user permissions.* |
+
+[Read the complete quick briefing](examples/2026-12-17-quick.md) · [Full briefing example](examples/2026-12-17.md)
 
 ## Quick start
 
