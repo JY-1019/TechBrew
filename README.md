@@ -6,18 +6,50 @@ TechBrew는 지난 24시간 동안 GitHub Trending과 개발자 커뮤니티에�
 
 ## 실행 예시
 
-`$techbrew quick` · 2026-12-17 22:39 KST · 브리핑 일부
+`$techbrew quick` · 2026-12-21 · 11:25 KST · 지난 24시간 · 소식 4건
 
-**TOP 3** 🏆 [Matt’s Skills](https://github.com/mattpocock/skills) ② [Opensky](https://github.com/saadkamal/opensky) ③ [Gemini](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)
+### 🔥 오늘의 TOP 3 / Top 3 Stories
 
-| 분야 · 반응 | 핵심 변화와 활용 / What it means |
+#### 🥇 [Google GNM](https://github.com/google/GNM/tree/main/gnm/prediction) · AI 모델 / AI Models
+
+**한 사용자의 실험에서 3D 얼굴 복원 시간이 약 140초에서 31초로 줄었습니다.**<br>
+Google GNM은 사진 한 장에서 얼굴의 모양과 표정을 3D로 복원합니다. 개발자는 같은 컴퓨터에서 얼굴 모형을 맞추는 계산을 CPU와 NVIDIA L4 GPU로 각각 처리하고 예열 후 전체 시간을 비교했습니다.
+
+***One tester cut 3D face reconstruction time from about 140 seconds to 31.***<br>
+*Google GNM reconstructs facial shape and expression from a single photo. The developer moved the fitting step to an NVIDIA L4 GPU and compared processing times after warm-up on the same machine.*
+
+[GitHub #1 · +1,240★](https://github.com/trending?since=daily) · [실험 결과 / Benchmark](https://github.com/google/GNM/issues/391#issuecomment-7891973868)
+
+#### 🥈 [TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/#content-mappers) · 오픈 소스 / Open Source
+
+**SQL 쿼리를 바꿔 생긴 타입 오류를 실행 전에 찾을 수 있습니다.**<br>
+TypeScript 7.1의 Content Mapper는 외부 파일의 내용을 타입 검사에 활용합니다. SQL용 매퍼를 연결하면 쿼리에서 열 이름을 바꿨을 때 예전 이름을 쓰는 코드에 오류가 표시됩니다.
+
+***TypeScript can flag code that a SQL change would break.***<br>
+*Content Mappers in TypeScript 7.1 let the type checker read other file formats. With a SQL mapper, renaming a column in a query flags code that still uses the old name.*
+
+[HN 549P](https://news.ycombinator.com/item?id=50974454) · [SQL 예시 / Demo · 2026-12-20](https://colinhacks.com/essays/typescript-content-mappers)
+
+#### 🥉 [Cinetic](https://github.com/Leonxlnx/cinetic) · 인기 스킬 / Trending Skills
+
+**영상 검토 화면에서 마지막 0.6초가 빠지는 문제에 수정안이 나왔습니다.**<br>
+Cinetic은 코딩 에이전트로 영상을 만들고 주요 장면을 한 장에 모아 검토하는 스킬입니다. 한 기여자가 3초짜리 영상으로 문제를 재현하고, 마지막 장면까지 담도록 프레임 추출 간격을 조절하는 방안을 제안했습니다.
+
+***A proposed fix would restore the missing final 0.6 seconds of a video preview.***<br>
+*Cinetic helps coding agents create videos and lay out selected frames on a single sheet for review. A contributor reproduced the issue with a three-second clip and proposed spacing the frames farther apart to include the ending.*
+
+[GitHub #3 · +1,369★](https://github.com/trending?since=daily) · [수정 제안 / Pull request](https://github.com/Leonxlnx/cinetic/pull/37)
+
+### 분야별 주요 소식 / By category
+
+| 분야 / Category | 활용과 세부 내용 / Practical details |
 | --- | --- |
-| **AI 모델** · [HN 335P](https://news.ycombinator.com/item?id=50925298) | **[Gemini Live Duplex 1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)** · 말하면서도 음성과 영상을 이해합니다. 설명 도중 풀이를 보여 주며 질문할 수 있습니다.<br>*It listens and watches as it speaks. You can show your work and ask a question mid-answer.* |
-| **AI 제품** · [HN 551P](https://news.ycombinator.com/item?id=50920909) | **[Opensky 0.9.0](https://github.com/saadkamal/opensky/releases/tag/v0.9.0)** · Mac과 Windows에서 음성 인식을 기본 지원합니다. 설치 직후 말로 앱을 열 수 있습니다.<br>*Voice input is built in on Mac and Windows. You can launch apps by voice right away.* |
-| **인기 스킬** · [GitHub #2 · +1,341★](https://github.com/trending?since=daily) | **[Matt Pocock’s Skills](https://github.com/mattpocock/skills)** · Wayfinder가 계획 속 [미정 항목을 되묻습니다](https://github.com/mattpocock/skills/pull/1621). 예를 들어 환불 기준이 정해져야 결제 계획을 마칩니다.<br>*Wayfinder checks for pending decisions. An unresolved refund policy can keep a checkout plan open.* |
-| **오픈 소스** · [HN 238P](https://news.ycombinator.com/item?id=50928992) | **[PgBouncer 1.26.2](https://www.pgbouncer.org/changelog.html#pgbouncer-126x)** · 여러 앱이 PostgreSQL 연결을 재사용하도록 돕습니다. [이전 사용자의 권한이 남는지 검사하자는 제안](https://news.ycombinator.com/item?id=50934471)이 나왔습니다.<br>*Apps can reuse PostgreSQL connections. A developer proposed testing for leftover user permissions.* |
+| **AI 모델** | **[Google GNM](https://github.com/google/GNM/tree/main/gnm/prediction)** · GPU로 계산을 옮긴 뒤에도 CPU가 이미지를 전처리하는 데 전체 31초 중 약 13초가 걸렸습니다.<br>*CPU preprocessing still took about 13 of the 31 seconds.* |
+| **AI 제품** · [GitHub #4 · +57★](https://github.com/trending?since=daily) | **[AG-UI](https://github.com/ag-ui-protocol/ag-ui)** · Google ADK와 연동한 채팅에서 답변을 중단하고 바로 다시 물으면 다음 요청이 알림 없이 끝날 수 있습니다. 이전 요청의 취소가 다음 답변에 영향을 주지 않도록 하는 [수정안](https://github.com/ag-ui-protocol/ag-ui/pull/3707)이 검토 중입니다.<br>*In Google ADK chats, stopping a reply and immediately asking again can silently end the next request. A proposed fix isolates the second request from the cancellation.* |
+| **인기 스킬** | **[Cinetic](https://github.com/Leonxlnx/cinetic)** · 제안대로 초당 15장 대신 12장을 뽑으면 36칸에 3초 분량이 모두 들어갑니다.<br>*Sampling 12 frames per second instead of 15 would fit all three seconds into 36 slots.* |
+| **오픈 소스** | **[TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/#content-mappers)** · 가져온 SQL 파일을 실제로 실행하려면 별도 로더나 번들러 플러그인이 필요합니다.<br>*Running the SQL import requires a loader or bundler plugin.* |
 
-[이 브리핑 전체 보기](examples/2026-12-17-quick.md) · [상세 브리핑 예시](examples/2026-12-17.md)
+[발언과 출처 확인 범위까지 보기](examples/2026-12-21-quick.md) · [전체 모드 예시](examples/2026-12-17.md)
 
 ## 바로 써 보기
 
@@ -47,10 +79,12 @@ npx skills add JY-1019/TechBrew \
 
 ## 브리핑 읽는 법
 
-- **한눈에** · TOP 3를 한 줄로 보고, 분야별 소식을 표 하나로 비교하세요. 각 소식은 한국어와 영어로 두 문장씩, 무엇이 달라졌고 어디에 쓸 수 있는지 설명합니다. 제목이나 변경 내용을 누르면 원문이 열립니다.
-- **전체 브리핑** · TOP 3 표 아래에 소식별로 지금 주목할 이유, 언어별 세 문장의 설명과 활용 예시, 관련 글 최대 2건을 담습니다.
+TOP 3에서는 각 소식의 제목 아래에 무엇이 달라졌고 누구에게 유용한지 한국어와 영어로 설명합니다. 설명 아래에서 GitHub 순위나 커뮤니티 반응과 원문 링크를 확인할 수 있습니다.
 
-표의 `HN 335P`는 Hacker News에서 받은 335점, `GitHub #2 · +1,341★`는 GitHub 일간 2위와 그날 늘어난 별 1,341개를 뜻합니다.
+- **한눈에** · TOP 3를 언어별 두 문장씩 소개합니다. 아래 표에는 분야별로 한 건씩 담고, 앞에서 소개한 소식에는 활용 팁이나 주의점을 덧붙입니다.
+- **전체 브리핑** · TOP 3를 언어별 세 문장씩 소개하고 각각의 선정 이유를 밝힙니다. 분야별 본문에는 활용 사례와 소식당 최대 두 건의 관련 글을 담습니다.
+
+`HN 549P`는 Hacker News에서 받은 549점, `GitHub #1 · +1,240★`는 GitHub 일간 1위와 그날 늘어난 별 1,240개를 뜻합니다. 수치는 브리핑 작성 시점 기준입니다.
 
 **주목할 발언**에서는 프로젝트 책임자의 설명이나 개발자 사이에서 논쟁이 된 발언을 원문과 함께 소개합니다. 발언은 전체에서 최대 3건, 한눈에 모드에서 최대 1건이며 소식 수에 포함하지 않습니다.
 
